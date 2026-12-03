@@ -1,8 +1,12 @@
 """Collect actual resolved crate licenses for a redistributable prototype."""
 import argparse
 import json
+import hashlib
+import re
 import shutil
 import subprocess
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 parser = argparse.ArgumentParser()
@@ -16,6 +20,41 @@ metadata = json.loads(subprocess.check_output(
 reviewed_mpl = {("cssparser", "0.38.0"), ("cssparser-macros", "0.7.1"),
                 ("dtoa-short", "0.3.5"), ("option-ext", "0.2.0"), ("selectors", "0.41.0")}
 source_packages = []
+missing = []
+
+def upstream_licenses(package, root, target):
+    """Some workspace crates omit the repository-root license from the crate.
+
+    Retrieve it at the published crate's exact VCS revision, never a branch tip.
+    Record its origin and hash so the packaging step remains inspectable.
+    """
+    vcs_file = root / ".cargo_vcs_info.json"
+    repo = re.fullmatch(r"https://github.com/([\w.-]+/[\w.-]+?)(?:\.git)?/?", package.get("repository") or "")
+    if not vcs_file.is_file() or not repo:
+        return []
+    revision = json.loads(vcs_file.read_text(encoding="utf-8")).get("git", {}).get("sha1", "")
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        return []
+    found = []
+    origins = []
+    for name in ["LICENSE", "LICENSE-MIT", "LICENSE-APACHE", "LICENSE.md", "LICENSE.txt", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT"]:
+        url = f"https://raw.githubusercontent.com/{repo.group(1)}/{revision}/{name}"
+        try:
+            with urllib.request.urlopen(url, timeout=20) as response:
+                content = response.read(1024 * 1024 + 1)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                continue
+            raise
+        if len(content) > 1024 * 1024:
+            raise SystemExit("Unexpectedly large license: " + url)
+        output = target / name
+        output.write_bytes(content)
+        found.append(output)
+        origins.append({"url": url, "sha256": hashlib.sha256(content).hexdigest()})
+    if origins:
+        (target / "upstream-license-origins.json").write_text(json.dumps(origins, indent=2) + "\n", encoding="utf-8")
+    return found
 summary = []
 for package in metadata["packages"]:
     if package["source"] is None:
@@ -32,7 +71,9 @@ for package in metadata["packages"]:
         if source.is_file():
             shutil.copyfile(source, target / source.name)
     if not any(p.is_file() for p in unique):
-        raise SystemExit("Missing license information: " + package["name"])
+        unique = upstream_licenses(package, root, target)
+    if not any(p.is_file() for p in unique):
+        missing.append(package["name"] + " " + package["version"] + " " + str(package.get("repository")))
     if "MPL-2.0" in (package.get("license") or ""):
         if (package["name"], package["version"]) not in reviewed_mpl:
             raise SystemExit("Unreviewed MPL dependency: " + package["name"])
@@ -45,6 +86,8 @@ for package in metadata["packages"]:
         "authors": package.get("authors", []),
         "licenseFiles": [p.name for p in unique if p.is_file()],
     })
+if missing:
+    raise SystemExit("Missing license texts:\n" + "\n".join(missing))
 shutil.copyfile(Path("..") / "LICENSE", licenses / "FilmMeta-MIT.txt")
 sysroot = Path(subprocess.check_output(["rustc", "--print", "sysroot"], text=True).strip())
 for name in ["COPYRIGHT", "LICENSE-APACHE", "LICENSE-MIT"]:

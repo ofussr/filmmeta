@@ -30,6 +30,7 @@ jobs:
         with:
           workspaces: rust-tauri
           prefix-key: core
+          cache-on-failure: true
       - run: cargo test --locked -p filmmeta-core -p filmmeta-cli
       - run: cargo build --locked --release -p filmmeta-cli
       - name: Prepare CLI package
@@ -69,6 +70,7 @@ jobs:
         with:
           workspaces: rust-tauri
           prefix-key: desktop
+          cache-on-failure: true
       - run: cargo build --locked --release -p filmmeta-desktop
       - name: Prepare desktop package
         shell: bash
@@ -86,9 +88,10 @@ jobs:
           trap 'kill "$FILMMETA_PID" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do
             kill -0 "$FILMMETA_PID"
-            if xwininfo -root -tree | rg '"FilmMeta"'; then
+            if xwininfo -root -tree | grep -F '"FilmMeta"'; then
               sleep 3
               scrot artifacts/desktop/linux-window.png
+              python -c "import base64; print('FILMMETA_NATIVE_PREVIEW ' + base64.b64encode(open('artifacts/desktop/linux-window.png', 'rb').read()).decode())"
               exit 0
             fi
             sleep 1

@@ -50,7 +50,7 @@ function renderList() {
     button.setAttribute('aria-current', String(entry.path === selection));
     button.title = entry.path;
     button.append(node('span', basename(entry.path), 'file-name'), node('span', t(`reader.${entry.state}`), 'file-state'));
-    button.addEventListener('click', () => { selection = entry.path; render(); });
+    button.addEventListener('click', () => { selection = entry.path; operationError = ''; render(); });
     return button;
   }));
   if (focused) [...$('file-list').children].find(element => element.dataset.path === focused)?.focus();

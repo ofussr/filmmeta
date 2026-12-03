@@ -63,6 +63,7 @@ const assert = require('node:assert/strict');
     assert.equal(await page.locator('dd').count(), 29);
     await page.locator('#all-fields').uncheck();
     await page.screenshot({ path: path.join(output, 'reader-ru-light.png') });
+    if (process.env.CI) console.log('FILMMETA_UI_PREVIEW ' + (await fs.readFile(path.join(output, 'reader-ru-light.png'))).toString('base64'));
     await page.locator('#language').selectOption('en');
     assert.equal(await page.locator('#choose').textContent(), 'Add photographs');
     assert.match(await page.locator('[data-field="film.name"]').textContent(), /HP5 PLUS/);
