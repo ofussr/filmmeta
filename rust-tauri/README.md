@@ -69,6 +69,8 @@ FilmMeta's own XMP values have priority over AnalogExif values. Ordinary image E
 
 FilmMeta source code is MIT licensed. The Rust reader uses `kamadak-exif` (BSD-2-Clause) and `roxmltree` (MIT or Apache-2.0); the desktop host uses Tauri (MIT or Apache-2.0). GitHub Actions checks the dependency license graph and includes dependency notices and license texts in build artifacts.
 
+Five transitive dependencies use MPL-2.0: `cssparser`, `cssparser-macros`, `dtoa-short`, `option-ext` and `selectors`. Their unmodified source packages and original notices are included in `third-party-source` in every archive. Their files remain MPL-2.0; FilmMeta's own files remain MIT. This follows the source availability and larger-work provisions in [MPL sections 3.1–3.3](https://www.mozilla.org/en-US/MPL/2.0/) and [Mozilla's FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/). New versions require explicit review in `deny.toml` and the packaging script.
+
 The prototype does not use Python, pyexiv2, Exiv2, Qt or the Steamworks SDK. WebView2 is a separately installed Microsoft runtime. GTK and WebKitGTK are separately installed Linux system libraries with their own licenses. Steamworks integration and its SDK distribution requirements must be handled when that feature is added.
 
 Do not treat this prototype or its CI checks as a completed Steam release package.

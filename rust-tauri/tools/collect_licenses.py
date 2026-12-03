@@ -12,7 +12,10 @@ destination = args.destination
 licenses = destination / "licenses"
 licenses.mkdir(parents=True, exist_ok=True)
 metadata = json.loads(subprocess.check_output(
-    ["cargo", "metadata", "--format-version", "1", "--locked"], text=True))
+    ["cargo", "metadata", "--format-version", "1", "--locked"], text=True, encoding="utf-8"))
+reviewed_mpl = {("cssparser", "0.38.0"), ("cssparser-macros", "0.7.1"),
+                ("dtoa-short", "0.3.5"), ("option-ext", "0.2.0"), ("selectors", "0.41.0")}
+source_packages = []
 summary = []
 for package in metadata["packages"]:
     if package["source"] is None:
@@ -28,11 +31,18 @@ for package in metadata["packages"]:
     for source in unique:
         if source.is_file():
             shutil.copyfile(source, target / source.name)
-    if not package.get("license") and not unique:
+    if not any(p.is_file() for p in unique):
         raise SystemExit("Missing license information: " + package["name"])
+    if "MPL-2.0" in (package.get("license") or ""):
+        if (package["name"], package["version"]) not in reviewed_mpl:
+            raise SystemExit("Unreviewed MPL dependency: " + package["name"])
+        source_target = destination / "third-party-source" / target.name
+        shutil.copytree(root, source_target, dirs_exist_ok=True)
+        source_packages.append(target.name)
     summary.append({
         "name": package["name"], "version": package["version"],
         "license": package.get("license"), "repository": package.get("repository"),
+        "authors": package.get("authors", []),
         "licenseFiles": [p.name for p in unique if p.is_file()],
     })
 shutil.copyfile(Path("..") / "LICENSE", licenses / "FilmMeta-MIT.txt")
@@ -51,6 +61,12 @@ the exact resolved dependency packages. dependency-licenses.json records
 their versions, declared licenses and upstream repositories. The listing
 also includes build and test dependencies for completeness.
 
+Unmodified MPL-2.0 dependency source packages are included in third-party-source.
+Those source files remain under MPL-2.0, with their original notices intact;
+the FilmMeta MIT license does not replace or restrict their license terms.
+MPL-2.0 text is included with those packages. See their individual licenses.
+https://www.mozilla.org/en-US/MPL/2.0/
+
 Linux desktop builds dynamically use system GTK and WebKitGTK. These system
 components have separate licenses, including LGPL terms. They are not bundled
 in this portable archive; retain distribution-provided notices and replacement
@@ -63,3 +79,4 @@ No Python, pyexiv2, Exiv2, Qt or Steamworks SDK runtime is included.
 """
 (destination / "THIRD_PARTY_NOTICES.txt").write_text(notice, encoding="utf-8")
 print("Collected license metadata for", len(summary), "resolved third-party crates")
+print("Included MPL source packages:", ", ".join(sorted(source_packages)))

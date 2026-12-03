@@ -26,20 +26,18 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: '1.100.0'
-      - run: cargo test -p filmmeta-core -p filmmeta-cli
-      - run: cargo build --release -p filmmeta-cli
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-tauri
+          prefix-key: core
+      - run: cargo test --locked -p filmmeta-core -p filmmeta-cli
+      - run: cargo build --locked --release -p filmmeta-cli
       - name: Prepare CLI package
         shell: bash
         run: |
           mkdir -p artifacts/cli
           if [ -f target/release/filmmeta-cli.exe ]; then cp target/release/filmmeta-cli.exe artifacts/cli/; else cp target/release/filmmeta-cli artifacts/cli/; fi
           python tools/collect_licenses.py artifacts/cli
-      - name: Record lock
-        if: matrix.os == 'ubuntu-22.04'
-        run: |
-          echo FILMMETA_CARGO_LOCK_START
-          cat Cargo.lock
-          echo FILMMETA_CARGO_LOCK_END
       - uses: actions/upload-artifact@v4
         with:
           name: FilmMeta-Rust-CLI-${{ matrix.os }}
@@ -67,7 +65,11 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf xvfb x11-utils scrot
       - run: node --test ui/tests/*.test.js
-      - run: cargo build --release -p filmmeta-desktop
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust-tauri
+          prefix-key: desktop
+      - run: cargo build --locked --release -p filmmeta-desktop
       - name: Prepare desktop package
         shell: bash
         run: |
@@ -114,6 +116,28 @@ jobs:
         with:
           name: FilmMeta-Reader-${{ matrix.os }}
           path: rust-tauri/artifacts/desktop/
+          if-no-files-found: error
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test ui/tests/*.test.js
+      - run: npm install --prefix .test-runner --no-package-lock --ignore-scripts playwright@1.62.1
+      - run: .test-runner/node_modules/.bin/playwright install --with-deps chromium
+      - run: node ui/tests/browser.cjs
+        env:
+          NODE_PATH: ${{ github.workspace }}/rust-tauri/.test-runner/node_modules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FilmMeta-UI-checks
+          path: rust-tauri/artifacts/ui/
           if-no-files-found: error
 
   licenses:
