@@ -1,5 +1,6 @@
 [workspace]
-members = ["crates/filmmeta-core", "crates/filmmeta-cli"]
+members = ["crates/filmmeta-core", "crates/filmmeta-cli", "desktop/src-tauri"]
+default-members = ["crates/filmmeta-core", "crates/filmmeta-cli"]
 resolver = "2"
 
 [workspace.package]

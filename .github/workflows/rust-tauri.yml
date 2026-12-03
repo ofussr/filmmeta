@@ -26,7 +26,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: '1.100.0'
-      - run: cargo test --workspace
+      - run: cargo test -p filmmeta-core -p filmmeta-cli
       - run: cargo build --release -p filmmeta-cli
       - name: Prepare CLI package
         shell: bash
@@ -45,3 +45,84 @@ jobs:
           name: FilmMeta-Rust-CLI-${{ matrix.os }}
           path: rust-tauri/artifacts/cli/
           if-no-files-found: error
+
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: rust-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.100.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Linux desktop libraries
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf xvfb x11-utils scrot
+      - run: node --test ui/tests/*.test.js
+      - run: cargo build --release -p filmmeta-desktop
+      - name: Prepare desktop package
+        shell: bash
+        run: |
+          mkdir -p artifacts/desktop
+          if [ -f target/release/filmmeta-desktop.exe ]; then cp target/release/filmmeta-desktop.exe artifacts/desktop/FilmMeta.exe; else cp target/release/filmmeta-desktop artifacts/desktop/filmmeta; fi
+          python tools/collect_licenses.py artifacts/desktop
+          cp README.md artifacts/desktop/README.md
+      - name: Smoke test Linux window
+        if: runner.os == 'Linux'
+        run: |
+          xvfb-run -a bash -e <<'SMOKE'
+          artifacts/desktop/filmmeta > artifacts/desktop/startup.log 2>&1 &
+          FILMMETA_PID=$!
+          trap 'kill "$FILMMETA_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            kill -0 "$FILMMETA_PID"
+            if xwininfo -root -tree | rg '"FilmMeta"'; then
+              sleep 3
+              scrot artifacts/desktop/linux-window.png
+              exit 0
+            fi
+            sleep 1
+          done
+          cat artifacts/desktop/startup.log
+          exit 1
+          SMOKE
+      - name: Smoke test Windows window
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $filmMetaProcess = Start-Process artifacts/desktop/FilmMeta.exe -PassThru
+          try {
+            $filmMetaReady = $false
+            for ($attempt=0; $attempt -lt 30; $attempt++) {
+              Start-Sleep -Seconds 1
+              $filmMetaProcess.Refresh()
+              if ($filmMetaProcess.HasExited) { throw 'FilmMeta exited before showing a window' }
+              if ($filmMetaProcess.MainWindowHandle -ne 0) { $filmMetaReady = $true; break }
+            }
+            if (-not $filmMetaReady) { throw 'FilmMeta window did not appear' }
+            "Native window opened: $($filmMetaProcess.MainWindowTitle)" | Out-File artifacts/desktop/windows-window.txt
+          } finally { if (-not $filmMetaProcess.HasExited) { Stop-Process -Id $filmMetaProcess.Id } }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FilmMeta-Reader-${{ matrix.os }}
+          path: rust-tauri/artifacts/desktop/
+          if-no-files-found: error
+
+  licenses:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: rust-tauri/Cargo.toml
+          rust-version: '1.100.0'
+          command: check licenses
+          arguments: ''

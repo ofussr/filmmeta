@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FilmMeta</title><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/filmmeta.svg" width="38" height="38" alt=""><div><strong>FilmMeta</strong><span data-i18n="reader.subtitle"></span></div></div>
+    <div class="top-controls">
+      <label class="select-label"><span data-i18n="reader.language"></span><select id="language"><option value="ru">Русский</option><option value="en">English</option></select></label>
+      <label class="select-label"><span data-i18n="reader.theme"></span><select id="theme"><option value="light" data-i18n="reader.light"></option><option value="dark" data-i18n="reader.dark"></option></select></label>
+      <button id="about-open" class="quiet" data-i18n="reader.about"></button>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-head"><h1 data-i18n="reader.files"></h1><span id="file-count" class="count">0</span></div>
+      <button id="choose" class="primary" data-i18n="reader.choose"></button>
+      <label class="search"><span class="sr-only" data-i18n="reader.search"></span><input id="search" type="search" data-placeholder="reader.search"></label>
+      <div id="file-list" class="file-list" aria-label="Files"></div>
+      <p id="no-files" class="hint" data-i18n="reader.formats"></p>
+      <div class="sidebar-footer"><button id="clear" class="quiet" data-i18n="reader.clear"></button><button id="cancel" class="quiet" hidden data-i18n="reader.cancel"></button></div>
+    </aside>
+    <section class="detail" aria-labelledby="detail-title">
+      <div class="detail-header"><div><p class="eyebrow" data-i18n="reader.metadata"></p><h2 id="detail-title" data-i18n="reader.select"></h2><p id="file-path" class="file-path"></p></div><span class="badge" data-i18n="reader.readonly"></span></div>
+      <div class="view-options"><label><input id="all-fields" type="checkbox"><span data-i18n="reader.allFields"></span></label><label><input id="sources" type="checkbox" checked><span data-i18n="reader.sources"></span></label></div>
+      <div id="metadata" class="metadata"></div>
+    </section>
+  </main>
+  <footer class="statusbar"><span id="status" role="status" aria-live="polite"></span><span id="version"></span></footer>
+  <dialog id="about"><div class="about-brand"><img src="assets/filmmeta.svg" alt="" width="64" height="64"><h2>FilmMeta</h2></div><p id="about-version"></p><p data-i18n="reader.aboutText"></p><p>© Mikhail Dmitrievich Miruschenko</p><p>MIT · Tauri · Rust</p><p class="hint" data-i18n="reader.licenses"></p><form method="dialog"><button class="primary" data-i18n="reader.close"></button></form></dialog>
+</body></html>
