@@ -10,3 +10,9 @@ settings.json
 *.filmmeta.bak
 *.filmmeta.*.bak
 .filmmeta-*
+
+# Native Rust/Tauri builds
+rust-tauri/target/
+rust-tauri/artifacts/
+rust-tauri/ui/test-results/
+.idea/

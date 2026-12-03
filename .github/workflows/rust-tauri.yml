@@ -1,0 +1,47 @@
+name: Rust and Tauri
+
+on:
+  push:
+    branches: [main, rewrite/rust-tauri]
+    paths: ['rust-tauri/**', '.github/workflows/rust-tauri.yml']
+  pull_request:
+    paths: ['rust-tauri/**', '.github/workflows/rust-tauri.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: rust-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.100.0'
+      - run: cargo test --workspace
+      - run: cargo build --release -p filmmeta-cli
+      - name: Prepare CLI package
+        shell: bash
+        run: |
+          mkdir -p artifacts/cli
+          if [ -f target/release/filmmeta-cli.exe ]; then cp target/release/filmmeta-cli.exe artifacts/cli/; else cp target/release/filmmeta-cli artifacts/cli/; fi
+          python tools/collect_licenses.py artifacts/cli
+      - name: Record lock
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          echo FILMMETA_CARGO_LOCK_START
+          cat Cargo.lock
+          echo FILMMETA_CARGO_LOCK_END
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FilmMeta-Rust-CLI-${{ matrix.os }}
+          path: rust-tauri/artifacts/cli/
+          if-no-files-found: error

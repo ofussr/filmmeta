@@ -1,0 +1,14 @@
+[workspace]
+members = ["crates/filmmeta-core", "crates/filmmeta-cli"]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.0-alpha.1"
+edition = "2021"
+rust-version = "1.89"
+license = "MIT"
+authors = ["Mikhail Dmitrievich Miruschenko"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
