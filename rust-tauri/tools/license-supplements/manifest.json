@@ -1,0 +1,22 @@
+{
+  "selectors@0.41.0": {
+    "file": "MPL-2.0.txt",
+    "url": "https://raw.githubusercontent.com/spdx/license-list-data/cc4fe1ac462bd3ad3c81a07234baf7d9541ee871/text/MPL-2.0.txt",
+    "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+  },
+  "libappindicator-sys@0.10.0": {
+    "file": "libappindicator-MIT.txt",
+    "url": "https://raw.githubusercontent.com/tauri-apps/libappindicator-rs/d9cfa26a20f9f1f91869d0253acd7d5adeda9999/LICENSE-MIT",
+    "sha256": "eb227437252b2a7a9c1fc342c93ade1f3d7ce38cc6dd754f613db07d53ceff0b"
+  },
+  "winapi-i686-pc-windows-gnu@0.4.0": {
+    "file": "winapi-MIT.txt",
+    "url": "https://raw.githubusercontent.com/retep998/winapi-rs/796a8e6c2971dc2ff1bcff166e6671284f9b5b6b/LICENSE-MIT",
+    "sha256": "ce7bc3499fee93d5022ef430d5e4201e79a6d9154f3974e42f41349f0569e09b"
+  },
+  "winapi-x86_64-pc-windows-gnu@0.4.0": {
+    "file": "winapi-MIT.txt",
+    "url": "https://raw.githubusercontent.com/retep998/winapi-rs/796a8e6c2971dc2ff1bcff166e6671284f9b5b6b/LICENSE-MIT",
+    "sha256": "ce7bc3499fee93d5022ef430d5e4201e79a6d9154f3974e42f41349f0569e09b"
+  }
+}

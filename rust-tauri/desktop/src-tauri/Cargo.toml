@@ -1,0 +1,16 @@
+[package]
+name = "filmmeta-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = { version = "=2.8.0", features = [] }
+
+[dependencies]
+filmmeta-core = { path = "../../crates/filmmeta-core" }
+serde.workspace = true
+tauri = { version = "=2.13.0", features = ["custom-protocol"] }
+tauri-plugin-dialog = "=2.9.0"

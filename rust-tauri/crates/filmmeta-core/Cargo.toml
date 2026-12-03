@@ -1,0 +1,18 @@
+[package]
+name = "filmmeta-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+kamadak-exif = "=0.6.2"
+roxmltree = "=0.21.2"
+
+[dev-dependencies]
+base64 = "0.22"
+sha2 = "0.10"
+tempfile = "3"
