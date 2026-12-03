@@ -21,6 +21,8 @@ reviewed_mpl = {("cssparser", "0.38.0"), ("cssparser-macros", "0.7.1"),
                 ("dtoa-short", "0.3.5"), ("option-ext", "0.2.0"), ("selectors", "0.41.0")}
 source_packages = []
 missing = []
+supplements_root = Path(__file__).parent / "license-supplements"
+supplements = json.loads((supplements_root / "manifest.json").read_text(encoding="utf-8"))
 
 def upstream_licenses(package, root, target):
     """Some workspace crates omit the repository-root license from the crate.
@@ -62,7 +64,7 @@ for package in metadata["packages"]:
     root = Path(package["manifest_path"]).parent
     target = licenses / (package["name"] + "-" + package["version"])
     candidates = [p for p in root.iterdir() if p.is_file()
-                  and p.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT"))]
+                  and p.name.upper().startswith(("LICENSE", "LICENCE", "COPYING", "NOTICE", "COPYRIGHT", "AUTHORS"))]
     if package.get("license_file"):
         candidates.append(root / package["license_file"])
     unique = list(dict.fromkeys(candidates))
@@ -70,6 +72,15 @@ for package in metadata["packages"]:
     for source in unique:
         if source.is_file():
             shutil.copyfile(source, target / source.name)
+    supplement = supplements.get(package["name"] + "@" + package["version"])
+    if supplement:
+        source = supplements_root / supplement["file"]
+        if hashlib.sha256(source.read_bytes()).hexdigest() != supplement["sha256"]:
+            raise SystemExit("License supplement checksum mismatch: " + source.name)
+        output = target / source.name
+        shutil.copyfile(source, output)
+        unique.append(output)
+        (target / "supplement-origin.json").write_text(json.dumps(supplement, indent=2) + "\n", encoding="utf-8")
     if not any(p.is_file() for p in unique):
         unique = upstream_licenses(package, root, target)
     if not any(p.is_file() for p in unique):

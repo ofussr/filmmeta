@@ -38,10 +38,10 @@ Install Rust 1.100.0. On Windows, install the Visual Studio C++ Build Tools, Win
 From the `rust-tauri` directory:
 
 ```sh
-cargo test -p filmmeta-core -p filmmeta-cli
-cargo run -p filmmeta-cli -- read photo.jpg
-cargo run -p filmmeta-desktop
-cargo build --release -p filmmeta-desktop
+cargo test --locked -p filmmeta-core -p filmmeta-cli
+cargo run --locked -p filmmeta-cli -- read photo.jpg
+cargo run --locked -p filmmeta-desktop
+cargo build --locked --release -p filmmeta-desktop
 node --test ui/tests/*.test.js
 ```
 

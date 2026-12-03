@@ -15,4 +15,6 @@ settings.json
 rust-tauri/target/
 rust-tauri/artifacts/
 rust-tauri/ui/test-results/
+rust-tauri/.test-runner/
+rust-tauri/desktop/src-tauri/gen/
 .idea/
