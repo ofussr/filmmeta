@@ -1,0 +1,341 @@
+filmmeta-cli v1.0.0 | MIT
+filmmeta-core v1.0.0 | MIT
+exifkit v0.3.0 | MIT
+libm v0.2.16 | MIT
+kamadak-exif v0.6.2 | BSD-2-Clause
+mutate_once v0.1.2 | BSD-2-Clause
+roxmltree v0.21.2 | MIT OR Apache-2.0
+memchr v2.8.3 | Unlicense OR MIT
+serde v1.0.229 | MIT OR Apache-2.0
+serde_core v1.0.229 | MIT OR Apache-2.0
+serde_derive v1.0.229 (proc-macro) | MIT OR Apache-2.0
+proc-macro2 v1.0.107 | MIT OR Apache-2.0
+unicode-ident v1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0
+quote v1.0.47 | MIT OR Apache-2.0
+proc-macro2 v1.0.107 | MIT OR Apache-2.0 (*)
+syn v3.0.10 | MIT OR Apache-2.0
+proc-macro2 v1.0.107 | MIT OR Apache-2.0 (*)
+quote v1.0.47 | MIT OR Apache-2.0 (*)
+unicode-ident v1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0
+serde_json v1.0.154 | MIT OR Apache-2.0
+itoa v1.0.19 | MIT OR Apache-2.0
+memchr v2.8.3 | Unlicense OR MIT
+serde_core v1.0.229 | MIT OR Apache-2.0
+zmij v1.0.23 | MIT
+sha2 v0.10.9 | MIT OR Apache-2.0
+cfg-if v1.0.5 | MIT OR Apache-2.0
+cpufeatures v0.2.17 | MIT OR Apache-2.0
+digest v0.10.7 | MIT OR Apache-2.0
+block-buffer v0.10.4 | MIT OR Apache-2.0
+generic-array v0.14.7 | MIT
+typenum v1.20.1 | MIT OR Apache-2.0
+version_check v0.9.5 | MIT/Apache-2.0
+crypto-common v0.1.7 | MIT OR Apache-2.0
+generic-array v0.14.7 | MIT (*)
+typenum v1.20.1 | MIT OR Apache-2.0
+tempfile v3.27.0 | MIT OR Apache-2.0
+fastrand v2.5.0 | Apache-2.0 OR MIT
+getrandom v0.4.3 | MIT OR Apache-2.0
+cfg-if v1.0.5 | MIT OR Apache-2.0
+libc v0.2.191 | MIT OR Apache-2.0
+once_cell v1.21.4 | MIT OR Apache-2.0
+rustix v1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+bitflags v2.13.2 | MIT OR Apache-2.0
+errno v0.3.15 | MIT OR Apache-2.0
+libc v0.2.191 | MIT OR Apache-2.0
+libc v0.2.191 | MIT OR Apache-2.0
+serde_json v1.0.154 | MIT OR Apache-2.0 (*)
+
+filmmeta-core v1.0.0 | MIT (*)
+
+filmmeta-rune v1.0.0 | MIT
+filmmeta-core v1.0.0 | MIT (*)
+image v0.25.10 | MIT OR Apache-2.0
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+byteorder-lite v0.1.0 | Unlicense OR MIT
+moxcms v0.8.2 | BSD-3-Clause OR Apache-2.0
+num-traits v0.2.19 | MIT OR Apache-2.0
+autocfg v1.5.2 | Apache-2.0 OR MIT
+pxfm v0.2.5 | BSD-3-Clause OR Apache-2.0
+num-traits v0.2.19 | MIT OR Apache-2.0 (*)
+tiff v0.11.3 | MIT
+fax v0.2.7 | MIT
+flate2 v1.2.0 | MIT OR Apache-2.0
+crc32fast v1.5.6 | MIT OR Apache-2.0
+cfg-if v1.0.5 | MIT OR Apache-2.0
+miniz_oxide v0.9.1 | MIT OR Zlib OR Apache-2.0
+adler2 v2.0.1 | 0BSD OR MIT OR Apache-2.0
+simd-adler32 v0.3.10 | MIT
+half v2.7.1 | MIT OR Apache-2.0
+cfg-if v1.0.5 | MIT OR Apache-2.0
+zerocopy v0.8.66 | BSD-2-Clause OR Apache-2.0 OR MIT
+zerocopy-derive v0.8.66 (proc-macro) | BSD-2-Clause OR Apache-2.0 OR MIT
+proc-macro2 v1.0.107 | MIT OR Apache-2.0 (*)
+quote v1.0.47 | MIT OR Apache-2.0 (*)
+syn v2.0.119 | MIT OR Apache-2.0
+proc-macro2 v1.0.107 | MIT OR Apache-2.0 (*)
+quote v1.0.47 | MIT OR Apache-2.0 (*)
+unicode-ident v1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0
+quick-error v2.0.1 | MIT/Apache-2.0
+weezl v0.1.12 | MIT OR Apache-2.0
+zune-jpeg v0.5.19 | MIT OR Apache-2.0 OR Zlib
+zune-core v0.5.6 | MIT OR Apache-2.0 OR Zlib
+zune-core v0.5.6 | MIT OR Apache-2.0 OR Zlib
+zune-jpeg v0.5.19 | MIT OR Apache-2.0 OR Zlib (*)
+moxcms v0.8.2 | BSD-3-Clause OR Apache-2.0 (*)
+rune v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+libc v0.2.191 | MIT OR Apache-2.0
+procwatch v0.1.0 | MIT
+libc v0.2.191 | MIT OR Apache-2.0
+raw-window-handle v0.6.2 | MIT OR Apache-2.0 OR Zlib
+rune-a11y v0.0.1 | MIT
+rune-core v0.0.1 | MIT
+libc v0.2.191 | MIT OR Apache-2.0
+rune-alloc v0.1.0 | MIT
+rune-json v0.1.0 | MIT
+rune-motion v0.1.0 | MIT
+rune-alloc v0.1.0 | MIT
+rune-text-types v0.0.1 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-motion v0.1.0 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-unicode v0.1.0 | MIT
+rune-codecs v0.1.0 | MIT
+rune-deflate v0.1.0 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-cpu-boot v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+procwatch v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT
+procwatch v0.1.0 | MIT (*)
+rune-codecs v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-deflate v0.1.0 | MIT
+rune-objc v0.1.0 | MIT
+rune-vector v0.0.1 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-deflate v0.1.0 | MIT
+rune-json v0.1.0 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-shape v0.0.1 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-paint v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+rune-core v0.0.1 | MIT (*)
+rune-motion v0.1.0 | MIT (*)
+rune-text v0.0.1 | MIT
+libc v0.2.191 | MIT OR Apache-2.0
+procwatch v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-font v0.1.0 | MIT
+rune-alloc v0.1.0 | MIT
+rune-unicode v0.1.0 | MIT
+rune-image v0.0.1 | MIT (*)
+rune-justify v0.1.0 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-paint v0.0.1 | MIT (*)
+rune-shape v0.0.1 | MIT (*)
+rune-svg v0.0.1 | MIT AND BSD-3-Clause
+rune-core v0.0.1 | MIT (*)
+rune-text-fonts v0.0.1 | MIT AND OFL-1.1
+libc v0.2.191 | MIT OR Apache-2.0
+procwatch v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-deflate v0.1.0 | MIT
+rune-font v0.1.0 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-text-types v0.0.1 | MIT (*)
+rune-unicode v0.1.0 | MIT
+rune-text-raster v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+libc v0.2.191 | MIT OR Apache-2.0
+procwatch v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-font v0.1.0 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-motion v0.1.0 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-paint v0.0.1 | MIT (*)
+rune-shape v0.0.1 | MIT (*)
+rune-svg v0.0.1 | MIT AND BSD-3-Clause (*)
+rune-text-fonts v0.0.1 | MIT AND OFL-1.1 (*)
+rune-text-types v0.0.1 | MIT (*)
+rune-text-types v0.0.1 | MIT (*)
+rune-unicode v0.1.0 | MIT
+rune-devtools v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+libc v0.2.191 | MIT OR Apache-2.0
+procwatch v0.1.0 | MIT (*)
+rune-codecs v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-el v0.0.1 | MIT
+procwatch v0.1.0 | MIT (*)
+rune-a11y v0.0.1 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-edit v0.0.1 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-json v0.1.0 | MIT
+rune-text-types v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-json v0.1.0 | MIT
+rune-layout v0.0.1 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-paint v0.0.1 | MIT (*)
+rune-present v0.0.1 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-motion v0.1.0 | MIT (*)
+rune-shape v0.0.1 | MIT (*)
+rune-text-types v0.0.1 | MIT (*)
+rune-transfer v0.0.1 | MIT
+libc v0.2.191 | MIT OR Apache-2.0
+rune-codecs v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-vector v0.0.1 | MIT (*)
+rune-gpu v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+procwatch v0.1.0 | MIT (*)
+raw-window-handle v0.6.2 | MIT OR Apache-2.0 OR Zlib
+rune-alloc v0.1.0 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-host v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+libc v0.2.191 | MIT OR Apache-2.0
+procwatch v0.1.0 | MIT (*)
+raw-window-handle v0.6.2 | MIT OR Apache-2.0 OR Zlib
+rune-a11y v0.0.1 | MIT (*)
+rune-codecs v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-cpu-boot v0.0.1 | MIT (*)
+rune-el v0.0.1 | MIT (*)
+rune-gpu v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-json v0.1.0 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-paint v0.0.1 | MIT (*)
+rune-present v0.0.1 | MIT (*)
+rune-render-core v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+libc v0.2.191 | MIT OR Apache-2.0
+procwatch v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-gpu v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-paint v0.0.1 | MIT (*)
+rune-present v0.0.1 | MIT (*)
+rune-staging v0.0.1 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-gpu v0.0.1 | MIT (*)
+rune-runtime v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+procwatch v0.1.0 | MIT (*)
+rune-a11y v0.0.1 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-edit v0.0.1 | MIT (*)
+rune-el v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-json v0.1.0 | MIT
+rune-layout v0.0.1 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-paint v0.0.1 | MIT (*)
+rune-present v0.0.1 | MIT (*)
+rune-render-core v0.0.1 | MIT (*)
+rune-text v0.0.1 | MIT (*)
+rune-transfer v0.0.1 | MIT (*)
+rune-staging v0.0.1 | MIT (*)
+rune-text v0.0.1 | MIT (*)
+rune-transfer v0.0.1 | MIT (*)
+rune-window v0.0.1 | MIT
+raw-window-handle v0.6.2 | MIT OR Apache-2.0 OR Zlib
+rune-alloc v0.1.0 | MIT
+rune-core v0.0.1 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-image v0.0.1 | MIT (*)
+rune-json v0.1.0 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-preview v0.0.1 | MIT
+libc v0.2.191 | MIT OR Apache-2.0
+rune-json v0.1.0 | MIT
+rune-runtime v0.0.1 | MIT (*)
+rune-runtime-a11y v0.0.1 | MIT
+procwatch v0.1.0 | MIT (*)
+rune-a11y v0.0.1 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-el v0.0.1 | MIT (*)
+rune-json v0.1.0 | MIT
+rune-layout v0.0.1 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-runtime v0.0.1 | MIT (*)
+rune-text v0.0.1 | MIT (*)
+rune-runtime-paint v0.0.1 | MIT
+bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+procwatch v0.1.0 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-edit v0.0.1 | MIT (*)
+rune-el v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-layout v0.0.1 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-paint v0.0.1 | MIT (*)
+rune-present v0.0.1 | MIT (*)
+rune-render-core v0.0.1 | MIT (*)
+rune-runtime v0.0.1 | MIT (*)
+rune-svg v0.0.1 | MIT AND BSD-3-Clause (*)
+rune-text v0.0.1 | MIT (*)
+rune-staging v0.0.1 | MIT (*)
+rune-transfer v0.0.1 | MIT (*)
+rune-window v0.0.1 | MIT (*)
+rune-edit v0.0.1 | MIT (*)
+rune-el v0.0.1 | MIT (*)
+rune-gpu v0.0.1 | MIT (*)
+rune-host v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-json v0.1.0 | MIT
+rune-layout v0.0.1 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-paint v0.0.1 | MIT (*)
+rune-present v0.0.1 | MIT (*)
+rune-render-core v0.0.1 | MIT (*)
+rune-runtime v0.0.1 | MIT (*)
+rune-runtime-a11y v0.0.1 | MIT (*)
+rune-runtime-paint v0.0.1 | MIT (*)
+rune-shape v0.0.1 | MIT (*)
+rune-shell v0.0.1 | MIT
+libc v0.2.191 | MIT OR Apache-2.0
+raw-window-handle v0.6.2 | MIT OR Apache-2.0 OR Zlib
+rune-core v0.0.1 | MIT (*)
+rune-el v0.0.1 | MIT (*)
+rune-gpu v0.0.1 | MIT (*)
+rune-host v0.0.1 | MIT (*)
+rune-image v0.0.1 | MIT (*)
+rune-json v0.1.0 | MIT
+rune-motion v0.1.0 | MIT (*)
+rune-objc v0.1.0 | MIT
+rune-staging v0.0.1 | MIT (*)
+rune-transfer v0.0.1 | MIT (*)
+rune-window v0.0.1 | MIT (*)
+rune-staging v0.0.1 | MIT (*)
+rune-text v0.0.1 | MIT (*)
+rune-transfer v0.0.1 | MIT (*)
+rune-vector v0.0.1 | MIT (*)
+rune-window v0.0.1 | MIT (*)
+rune-kit v0.0.1 | MIT
+rune-kit-core v0.0.1 | MIT
+procwatch v0.1.0 | MIT (*)
+rune v0.0.1 | MIT (*)
+rune-core v0.0.1 | MIT (*)
+rune-headless v0.0.1 | MIT
+rune v0.0.1 | MIT (*)
+rune-motion v0.1.0 | MIT (*)
+rune-unicode v0.1.0 | MIT
+serde_json v1.0.154 | MIT OR Apache-2.0 (*)
+tempfile v3.27.0 | MIT OR Apache-2.0 (*)
+tiff v0.11.3 | MIT (*)

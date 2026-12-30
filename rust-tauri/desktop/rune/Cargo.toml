@@ -1,0 +1,14 @@
+[package]
+name = "filmmeta-rune"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+filmmeta-core = { path = "../../crates/filmmeta-core" }
+serde_json.workspace = true
+tempfile = "3"
+rune = { path = "../../../.local-rune/rune/crates/rune", default-features = false, features = ["headless", "devtools", "cpu-boot", "png", "embedded-fonts", "a11y-tree", "text-edit", "x11", "native-file-dialog"] }
+image = { version = "=0.25.10", default-features = false, features = ["jpeg", "tiff"] }
+moxcms = "=0.8.2"
+tiff = "=0.11.3"
+rune-kit = { path = "../../../.local-rune/rune/crates/rune-kit", default-features = false, features = ["menu"] }

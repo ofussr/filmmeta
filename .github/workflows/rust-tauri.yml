@@ -1,163 +1,83 @@
-name: Rust and Tauri
-
+name: FilmMeta release builds
 on:
-  push:
-    branches: [main, rewrite/rust-tauri]
-    paths: ['rust-tauri/**', '.github/workflows/rust-tauri.yml']
-  pull_request:
-    paths: ['rust-tauri/**', '.github/workflows/rust-tauri.yml']
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: rust-tauri-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: true
-
 jobs:
-  core:
-    needs: licenses
+  build:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-22.04]
+        include:
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+          - os: macos-15
+            target: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
-    defaults:
-      run:
-        working-directory: rust-tauri
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      RUST_BACKTRACE: '1'
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          toolchain: '1.100.0'
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: rust-tauri
-          prefix-key: core
-          cache-on-failure: true
-      - run: cargo test --locked -p filmmeta-core -p filmmeta-cli
-      - run: cargo build --locked --release -p filmmeta-cli
-      - name: Prepare CLI package
+          python-version: '3.12'
+      - name: Fetch exact Rune revision
         shell: bash
         run: |
-          mkdir -p artifacts/cli
-          if [ -f target/release/filmmeta-cli.exe ]; then cp target/release/filmmeta-cli.exe artifacts/cli/; else cp target/release/filmmeta-cli artifacts/cli/; fi
-          python tools/collect_licenses.py artifacts/cli
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FilmMeta-Rust-CLI-${{ matrix.os }}
-          path: rust-tauri/artifacts/cli/
-          if-no-files-found: error
-
-  desktop:
-    needs: licenses
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [windows-latest, ubuntu-22.04]
-    runs-on: ${{ matrix.os }}
-    defaults:
-      run:
+          git init .local-rune/rune
+          git -C .local-rune/rune remote add origin https://github.com/anomalyco/rune
+          git -C .local-rune/rune fetch --depth 1 origin bb99a1ea253fa0add45eab271824c274a85e4ca9
+          git -C .local-rune/rune checkout --detach FETCH_HEAD
+          test "$(git -C .local-rune/rune rev-parse HEAD)" = bb99a1ea253fa0add45eab271824c274a85e4ca9
+      - name: Linux build prerequisites
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y pkg-config libx11-dev libxcb1-dev libxkbcommon-dev libxkbcommon-x11-dev libwayland-dev libfontconfig1-dev libfreetype6-dev libudev-dev libdbus-1-dev libasound2-dev desktop-file-utils
+      - name: Install native toolchain
+        shell: bash
+        run: rustup toolchain install 1.101.0-${{ matrix.target }} --profile minimal
+      - name: Test and build
         working-directory: rust-tauri
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: '1.100.0'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - name: Install Linux desktop libraries
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
-          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf xvfb x11-utils scrot
-      - run: node --test ui/tests/*.test.js
-      - uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: rust-tauri
-          prefix-key: desktop
-          cache-on-failure: true
-      - run: cargo build --locked --release -p filmmeta-desktop
-      - name: Prepare desktop package
         shell: bash
         run: |
-          mkdir -p artifacts/desktop
-          if [ -f target/release/filmmeta-desktop.exe ]; then cp target/release/filmmeta-desktop.exe artifacts/desktop/FilmMeta.exe; else cp target/release/filmmeta-desktop artifacts/desktop/filmmeta; fi
-          python tools/collect_licenses.py artifacts/desktop
-          cp README.md artifacts/desktop/README.md
-      - name: Smoke test Linux window
+          python -c "import tomllib; assert tomllib.load(open('Cargo.toml','rb'))['workspace']['package']['version'] == '1.0.0', 'Expected release version 1.0.0'"
+          cargo +1.101.0-${{ matrix.target }} test --locked --workspace
+          cargo +1.101.0-${{ matrix.target }} build --locked --release --workspace
+          python tools/check_locales.py
+      - name: Linux headless GUI regressions
         if: runner.os == 'Linux'
+        working-directory: rust-tauri
+        shell: bash
         run: |
-          xvfb-run -a bash -e <<'SMOKE'
-          artifacts/desktop/filmmeta > artifacts/desktop/startup.log 2>&1 &
-          FILMMETA_PID=$!
-          trap 'kill "$FILMMETA_PID" 2>/dev/null || true' EXIT
-          for attempt in $(seq 1 30); do
-            kill -0 "$FILMMETA_PID"
-            if xwininfo -root -tree | grep -F '"FilmMeta"'; then
-              sleep 3
-              scrot artifacts/desktop/linux-window.png
-              python -c "import base64; print('FILMMETA_NATIVE_PREVIEW ' + base64.b64encode(open('artifacts/desktop/linux-window.png', 'rb').read()).decode())"
-              exit 0
-            fi
-            sleep 1
-          done
-          cat artifacts/desktop/startup.log
-          exit 1
-          SMOKE
-      - name: Smoke test Windows window
+          python tools/check_beta_ui.py target/release/filmmeta-rune
+          python tools/check_import.py target/release/filmmeta-rune
+          python tools/check_library.py target/release/filmmeta-rune
+          FILMMETA_DEMO_FILES="$PWD/demo-data/own-jpeg.jpg" target/release/filmmeta-rune --script tools/ui-tests/about.json --tree /tmp/filmmeta-about.json --size 1040x760 --frames 132 --realtime
+          grep -q about-logo /tmp/filmmeta-about.json
+      - name: Collect target license evidence and stage installer
+        shell: bash
+        run: python packaging/package.py --target "${{ matrix.target }}" --toolchain "1.101.0-${{ matrix.target }}"
+      - name: Windows installer smoke tests
         if: runner.os == 'Windows'
         shell: pwsh
-        run: |
-          $filmMetaProcess = Start-Process artifacts/desktop/FilmMeta.exe -PassThru
-          try {
-            $filmMetaReady = $false
-            for ($attempt=0; $attempt -lt 30; $attempt++) {
-              Start-Sleep -Seconds 1
-              $filmMetaProcess.Refresh()
-              if ($filmMetaProcess.HasExited) { throw 'FilmMeta exited before showing a window' }
-              if ($filmMetaProcess.MainWindowHandle -ne 0) { $filmMetaReady = $true; break }
-            }
-            if (-not $filmMetaReady) { throw 'FilmMeta window did not appear' }
-            "Native window opened: $($filmMetaProcess.MainWindowTitle)" | Out-File artifacts/desktop/windows-window.txt
-          } finally { if (-not $filmMetaProcess.HasExited) { Stop-Process -Id $filmMetaProcess.Id } }
-      - uses: actions/upload-artifact@v4
+        run: ./packaging/test-windows.ps1
+      - name: Linux package smoke tests
+        if: runner.os == 'Linux'
+        shell: bash
+        run: sudo python packaging/test-linux.py "$(find dist -maxdepth 1 -name '*.deb' -print -quit)"
+      - name: macOS disk image smoke tests
+        if: runner.os == 'macOS'
+        shell: bash
+        run: bash packaging/test-macos.sh
+      - name: Upload release artifacts (manual publication)
+        uses: actions/upload-artifact@v4
         with:
-          name: FilmMeta-Reader-${{ matrix.os }}
-          path: rust-tauri/artifacts/desktop/
+          name: FilmMeta-1.0.0-${{ matrix.target }}
+          path: dist/
           if-no-files-found: error
-
-  frontend:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: rust-tauri
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-      - run: node --test ui/tests/*.test.js
-      - run: npm install --prefix .test-runner --no-package-lock --ignore-scripts playwright@1.62.1
-      - run: .test-runner/node_modules/.bin/playwright install --with-deps chromium
-      - run: node ui/tests/browser.cjs
-        env:
-          NODE_PATH: ${{ github.workspace }}/rust-tauri/.test-runner/node_modules
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FilmMeta-UI-checks
-          path: rust-tauri/artifacts/ui/
-          if-no-files-found: error
-
-  licenses:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: EmbarkStudios/cargo-deny-action@v2
-        with:
-          manifest-path: rust-tauri/Cargo.toml
-          rust-version: '1.100.0'
-          command: check licenses
-          arguments: ''

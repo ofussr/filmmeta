@@ -18,3 +18,7 @@ rust-tauri/ui/test-results/
 rust-tauri/.test-runner/
 rust-tauri/desktop/src-tauri/gen/
 .idea/
+
+# Local pinned Rune checkout and test files
+.local-rune/
+__pycache__/

@@ -1,76 +1,115 @@
-# FilmMeta — Rust reader prototype
+# FilmMeta — Rust / Rune editor
 
-FilmMeta reads metadata from film photographs. This experimental Rust and Tauri implementation is developed separately from the Python application. It is not a replacement release yet.
+## Quick start
 
-## Current functionality
+Extract into a stable directory. From that directory run the first command once to build and start the desktop app. The second command is optional and registers the resulting executable for Open With for this Windows user. Run it again after moving or replacing the installation. Use -Executable with an absolute path for custom Cargo targets. The registration script prefers a release EXE if present.
 
-- Read JPEG, classic TIFF and DNG metadata without changing the image file.
-- Resolve 29 fields using FilmMeta XMP, AnalogExif XMP and standard EXIF/XMP fallbacks; show the source of each value.
-- Keep the original 14 fields visible by default, with an option to display all fields.
-- Browse multiple files, search their names, and display individual read errors.
-- Switch between English and Russian, and between light and dark themes.
-- Use the same reading engine from a desktop window or a JSON command-line interface.
-
-Writing metadata, presets, recursive folder import, installer packaging and Steamworks achievements are not implemented in this prototype. The Python and C# branches remain available.
-
-## Run a downloaded build
-
-Download a `FilmMeta-Reader-windows-latest` or `FilmMeta-Reader-ubuntu-22.04` artifact from a successful **Rust and Tauri** GitHub Actions run. Extract the entire archive and keep the `licenses` directory with the executable.
-
-On Windows, run `FilmMeta.exe`. Microsoft Edge WebView2 Runtime must be installed. It is not bundled.
-
-The Linux binary requires GTK 3 and WebKitGTK 4.1. On Ubuntu 22.04, install `libgtk-3-0 libwebkit2gtk-4.1-0 libayatana-appindicator3-1`, then run `./filmmeta`. This is a native binary with system dependencies, not an AppImage. macOS is not built or tested yet.
-
-The CLI artifacts contain `filmmeta-cli` (`filmmeta-cli.exe` on Windows):
-
-```sh
-filmmeta-cli read photo.jpg scan.tif frame.dng
-filmmeta-cli fields
-filmmeta-cli --version
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run-windows.ps1
+powershell -ExecutionPolicy Bypass -File .\open-with.ps1
 ```
 
-`read` prints a JSON report containing successful files and individual errors. Exit codes: `0` success, `1` one or more read failures, `2` invalid arguments. Photographs are opened for reading only.
+Remove this registration with `powershell -ExecutionPolicy Bypass -File .\open-with.ps1 -Action Unregister`. Registration writes the FilmMeta.Rune.Photo ProgID and five OpenWithProgids entries under HKCU only. It leaves UserChoice untouched. The application never registers itself.
 
-## Build from source
+Drop files or folders on the window, pass paths as arguments or open supported files through Windows. File > Include subfolders is off initially. Symlinks and Windows reparse points are skipped. Repeated canonical paths are ignored. Selection uses Ctrl-click, Shift-click, Ctrl+Shift-click and Ctrl+A in the list. The Edit menu selects filtered results. The sidebar checkbox still applies to the full list. File arrivals during editing, library use or a running job wait in memory until idle. Closing exits without persisting that queue.
 
-Install Rust 1.100.0. On Windows, install the Visual Studio C++ Build Tools, Windows SDK, and WebView2 Runtime. On Ubuntu, install `build-essential pkg-config libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev patchelf`.
+Back up original files is checked by default. It appears in the editor and on the confirmation panel. Changes are remembered in settings.json. With backups disabled, confirmation is required even for a single field. Old copies remain. Without a backup there is no automatic recovery of overwritten metadata. JSON settings and library backups are separate. The CLI retains mandatory backups.
 
-From the `rust-tauri` directory:
+Version **1.0.0** (release sources prepared; not yet published). FilmMeta edits metadata of film photographs; it does not retouch or re-encode source images. This implementation preserves the Python application's FilmMeta XMP schema and its 29-field catalogue. See [CHANGELOG](CHANGELOG.md), [architecture](ARCHITECTURE.md), [validation](VALIDATION.md), [roadmap](ROADMAP.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
+Upstream FilmMeta base: `32c9b3a880e8f0cfa82358fcbba8e525adb58a3e` (`rewrite/rust-tauri`).
+Rune: `bb99a1ea253fa0add45eab271824c274a85e4ca9`. No upstream repository changes.
+
+## Personal library
+
+Run the supplied run-windows.ps1 from the extracted root. Open Edit > Personal library or use the button in the sidebar. The first five categories share library.json. Presets use presets.json. Search matches stored values. Add, edit or delete entries independently of a photograph. Import merges all categories in the selected file type, skipping identical entries. Export to a new JSON filename. Existing export files are protected.
+
+Apply fills the editing draft for the current selection. A camera or lens can also be applied for reproduction. Select scan or camera digitization in the editor first when needed. Batch Keep retains per-file compatibility filtering. Save in the photo editor commits changes through the original writer. Add from an active draft fills the form from nonempty fields (checked fields only for a batch). Review the fields before saving a preset, especially the roll and frame identifiers. Presets never schedule deletions or switch digitization modes.
+
+Windows uses %APPDATA%\FilmMeta, macOS uses ~/Library/Application Support/FilmMeta and Linux uses $XDG_CONFIG_HOME/FilmMeta (default ~/.config/FilmMeta). On first use the program looks for Python data under FilmMeta/FilmMeta and, on Linux, under the XDG data directory. A matching version-1 library is copied when the destination is absent. Existing Rune preview preferences take precedence over legacy settings on migration. The latest previous JSON documents are retained under backups/. When enabled, original photo backups remain beside the photos. No persistent thumbnail cache or log is created. FILMMETA_DATA_DIR overrides the directory for isolated tests. Demo mode alone disables persistence.
+
+## Build locally
+
+Rust stable 1.101.0 was used for testing (the workspace declares MSRV 1.100). Rune is a separate source checkout at the relative path below; no precompiled third-party binaries or private photos are distributed.
+
+From the archive root:
 ```sh
+mkdir -p .local-rune
+git init .local-rune/rune
+git -C .local-rune/rune remote add origin https://github.com/anomalyco/rune
+git -C .local-rune/rune fetch --depth 1 origin bb99a1ea253fa0add45eab271824c274a85e4ca9
+git -C .local-rune/rune checkout --detach FETCH_HEAD
+cd rust-tauri
 cargo test --locked -p filmmeta-core -p filmmeta-cli
-cargo run --locked -p filmmeta-cli -- read photo.jpg
-cargo run --locked -p filmmeta-desktop
-cargo build --locked --release -p filmmeta-desktop
-node --test ui/tests/*.test.js
+cargo build --locked -p filmmeta-rune
+cargo run --locked -p filmmeta-rune
+```
+On Linux the native file picker relies on the XDG Desktop Portal FileChooser. Alpha.2.1 was independently run on Windows by the project owner, who confirmed opening, writing and saving. The project owner reported alpha.2.2 working on Windows; the owner confirmed alpha.5 library persistence and ordinary operation. Beta.1 compiled successfully on Windows; RC.1 ran and exposed a generic icon regression. The owner subsequently confirmed successful native RC.2 compilation and operation after the icon and title correction.
+
+### Windows (PowerShell)
+
+From the archive root, execute run-windows.ps1 using PowerShell (powershell -ExecutionPolicy Bypass -File .\run-windows.ps1). The script clones the pinned Rune revision if absent, refuses a different existing checkout, and launches the MSVC Rust 1.101.0 toolchain. Git, rustup and MSVC C++ build tools must already be installed. Initial builds need network access. The native window title is FilmMeta. To check the actual Windows window and taskbar icon handles after building, close the running application and from the repository root run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\packaging\check-windows-icon.ps1 -Exe .\rust-tauri\target\debug\filmmeta-rune.exe
 ```
 
-The frontend uses plain JavaScript modules and CSS. Node.js is needed only for frontend tests; no npm dependencies or frontend build step are required.
+The script uses an isolated demo window and compares both Win32 icon slots to the actual EXE resource; it does not modify existing user data.
 
-## Structure
+## GUI
 
-| Directory | Purpose |
-| --- | --- |
-| `crates/filmmeta-core` | File validation, EXIF/XMP parsing and field resolution |
-| `crates/filmmeta-cli` | Command-line JSON reports |
-| `desktop/src-tauri` | Native window, file picker and Rust commands |
-| `ui` | Interface, shared field catalog and keyed translations |
-| `tools` | Dependency attribution packaging |
+File, Edit and About replace the title toolbar. Native system menus are used where supported; Rune Kit provides an in-window fallback. File > Open folder imports supported regular files directly in the folder or recursively if enabled. Edit > Settings contains language and theme. About contains version, dependency notices and the upstream GitHub link.
 
-## Compatibility and limits
+Open JPEG/TIFF/DNG files. For ordinary editing select a photo; for batch editing mark the checkboxes next to loaded files (or Select all, which includes all loaded files even if the filename filter is active). Click Edit. Common values are shown in the draft; mixed values have a placeholder. In a batch, check each intended assignment and enter a nonempty value. Click the × beside a field to request removal instead. All unchecked fields remain unchanged.
 
-The compatibility suite compares values, sources and DNG detection against 28 synthetic image fixtures produced by the Python implementation. It also checks image hashes and modification times. Additional checks cover invalid headers, BigTIFF rejection, XML entity rejection and UTF-16 XMP. These fixtures do not establish compatibility with every camera or scanner.
+Keep digitization preserves each file's own method; Scanner/Camera explicitly switches all marked files, and incompatible role fields are skipped. Standard EXIF mirroring is opt-in and never applied to DNG. Review the per-file patch and counts, then confirm writing. Sequential saves produce independent results and optional backups. Stop writing cancels only jobs not yet started. This is not an all-or-nothing multi-file transaction; already completed files remain saved. A batch temporarily hides the preview without changing its saved setting.
 
-The reader accepts files up to 2 GB. BigTIFF is rejected. XMP packets are limited to 16 MiB and parsed without DTD expansion. JPEG extended XMP is detected and reported as a warning but is not decoded yet. TIFF metadata parsing can allocate substantial memory for large files. Cancellation takes effect between files, after the current read finishes.
+A single-field clear (empty text) or explicitly marked batch removal removes FilmMeta XMP and its corresponding AnalogExif property; the existing standard EXIF and standard XMP remain intact, including fallbacks that may continue to appear in the reader. Switching digitization removes inactive FilmMeta fields and, with AnalogExif compatibility enabled, their associated AnalogExif fields. Any destructive edit requires confirmation.
 
-FilmMeta's own XMP values have priority over AnalogExif values. Ordinary image EXIF fields provide fallbacks. For DNG, digitizer EXIF is assigned according to the stored digitization method, rather than silently treated as the original film camera.
+Russian, English, French and German labels, including menu titles, reside in ui/locales; language identifiers and files are registered in LANGUAGES. Known core and preview diagnostic prefixes are localized; external OS/library details and license texts remain verbatim. The former boolean language setting is read for compatibility.
 
-## License and distribution
 
-FilmMeta source code is MIT licensed. The Rust reader uses `kamadak-exif` (BSD-2-Clause) and `roxmltree` (MIT or Apache-2.0); the desktop host uses Tauri (MIT or Apache-2.0). GitHub Actions checks the dependency license graph and includes dependency notices and license texts in build artifacts.
+## CLI
+```sh
+filmmeta-cli fields
+filmmeta-cli read photo.jpg scan.tif frame.dng
+filmmeta-cli write --patch patch.json --analog-exif scan.tif frame.dng
+filmmeta-cli write --patch patch.json --standard-exif photo.jpg
+```
+Example `patch.json`:
+```json
+{"film.manufacturer":"Kodak","film.name":"Gold 200","film.iso":"200","method":"scan","scanner.manufacturer":"Plustek","scanner.model":"OpticFilm 8300i"}
+```
+Write is an explicit in-place operation with an automatically created, uniquely named `.filmmeta.bak` original. Errors are reported per file; later files still run. Exit code 0 means success, 1 means one or more file errors, 2 means bad arguments. Copy valuable images first when first using this release.
 
-Five transitive dependencies use MPL-2.0: `cssparser`, `cssparser-macros`, `dtoa-short`, `option-ext` and `selectors`. Their unmodified source packages and original notices are included in `third-party-source` in every archive. Their files remain MPL-2.0; FilmMeta's own files remain MIT. This follows the source availability and larger-work provisions in [MPL sections 3.1–3.3](https://www.mozilla.org/en-US/MPL/2.0/) and [Mozilla's FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/). New versions require explicit review in `deny.toml` and the packaging script.
+In a patch JSON, omit a key to leave it untouched; an empty string explicitly removes that field from FilmMeta and its matching AnalogExif property. It never deletes standard EXIF/XMP. A patch containing only nonexistent custom fields is refused. **Do not feed older blank-filled form exports as patches.**
 
-The prototype does not use Python, pyexiv2, Exiv2, Qt or the Steamworks SDK. WebView2 is a separately installed Microsoft runtime. GTK and WebKitGTK are separately installed Linux system libraries with their own licenses. Steamworks integration and its SDK distribution requirements must be handled when that feature is added.
+Write limits: classic TIFF/DNG and JPEG, regular non-symlink files under 1 GB; no BigTIFF, extended or multiple standard JPEG XMP packets, unsupported TIFF types or malformed structures, read-only XMP, standard EXIF/XMP deletion, or Unicode standard EXIF mirrors. Unicode FilmMeta/AnalogExif XMP is supported. Separate private data must not be placed in the source distribution.
 
-Do not treat this prototype or its CI checks as a completed Steam release package.
+## Read-only preview
+
+Use the persistent Preview button beside Edit, Edit > Preview, or F3 to open/close the right pane. Ctrl+O opens files and Ctrl+S requests saving (Command on macOS); write confirmation and safety gates remain in force. Use −/+ to change its width, the fit/fill button to change framing, and the corner button or double-click to expand. Panel width, visibility, language and theme are saved in per-user FilmMeta/settings.json. Closing or switching the selection invalidates pending work; only one dedicated decoder runs at a time. A 30-second watchdog reports a timeout and requests cancellation. Saving stays protected until the decoder exits. Select the file again to retry after cancellation. Diagnostic No ICC omits the source conversion for comparison. It is not persisted. Normal mode converts embedded ICC to sRGB in 16-bit precision using moxcms, then displays an 8-bit preview through Rune; no monitor ICC is changed or manually applied. Untagged RGB assumes sRGB and reports this. Native per-monitor profile handling, HDR and gamut fidelity must still be tested on Windows/macOS/Linux with real displays. An unsupported/malformed ICC raises an error, rather than silently showing incorrect colors.
+
+JPEG, classic TIFF RGB 8/16-bit, and already-rendered RGB DNG previews are supported. DNG prefers a correctly tagged embedded preview, including bounded standalone JPEG SubIFDs. RAW demosaicing, grayscale/CMYK/multiband TIFF, arbitrary TIFF layouts, full-resolution zoom/pan and wider display gamut output are not implemented. Source decoding is bounded to 60 MP, TIFF decoder default memory limits, output 2048 px longest side; one in-flight preview. Metadata editing remains available when the pane is closed; saving waits for the active preview decode to finish.
+
+For independent read-only smoke checks:
+```sh
+cargo run --locked -p filmmeta-rune -- --preview-check photo.jpg scan.tif frame.dng
+```
+
+Preview diagnostics report header/decode, ICC, orientation/resize, RGBA conversion, worker duration, GUI queue/dispatch and pixel-object creation latency in milliseconds. They do not measure physical screen presentation. ASCII separators and Unicode escapes avoid Windows console code-page corruption. Optimized dependencies retain the intended 16-bit color processing.
+
+## Release builds
+
+The archive-root GitHub Actions workflow tests and builds on native Windows x64, Ubuntu x64, macOS Intel and Apple Silicon runners. The repository checkout must preserve this archive's relative directory structure. Run FilmMeta release builds manually in Actions. It uploads tested release artifacts, not GitHub releases. The packaging script stages dependency notices, Windows Inno Setup (optional per-user Open with), Linux Debian package and macOS application/Disk Image. Windows and macOS package creation is not verified locally; no signing certificate or notarization is supplied. The generated license inventory is evidence for review and is not a completed distribution audit. See VALIDATION.md for actual executed checks. No automatic publishing is configured.
+
+For a local native package, after building the workspace with the named native toolchain, run from archive root:
+```sh
+python packaging/package.py --target x86_64-unknown-linux-gnu --toolchain 1.101.0-x86_64-unknown-linux-gnu
+```
+
+## Icons and package validation
+
+The original FilmMeta ICO (seven native sizes) and SVG are included unchanged. Windows embeds a pixel-identical compatible ICO (small sizes as 32-bit bitmaps, largest as PNG) into the linked EXE through a standard resource built by Rust; the runtime loads the embedded group 101. Linux installs PNG/SVG icons and the matching desktop entry; macOS uses an ICNS derived from the original design. The About view displays the original icon at 64 logical pixels with 256 px source.
+
+Repository release layout now matches the existing Git root; see ../packaging/RELEASE_CHECKLIST.md. Native CI runs tests and builds for the four targets, collects dependency and asset notices, packages them, and exercises installation/reinstallation/removal on disposable runners. No public release is created automatically. The owner confirmed the RC.2 native Windows build and launch, including corrected title/icon. Native Windows and macOS installer tests and remaining platform-specific visual and ICC checks are pending.

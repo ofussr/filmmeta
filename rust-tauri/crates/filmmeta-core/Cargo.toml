@@ -11,8 +11,9 @@ serde.workspace = true
 serde_json.workspace = true
 kamadak-exif = "=0.6.2"
 roxmltree = "=0.21.2"
+exifkit = { version = "=0.3.0", default-features = false, features = ["std", "jpeg", "tiff"] }
+sha2 = "0.10"
+tempfile = "3"
 
 [dev-dependencies]
 base64 = "0.22"
-sha2 = "0.10"
-tempfile = "3"

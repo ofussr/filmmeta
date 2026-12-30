@@ -1,1 +1,0 @@
-{ "identifier": "main-window", "description": "Local metadata reader window", "windows": ["main"], "permissions": ["core:default"] }
