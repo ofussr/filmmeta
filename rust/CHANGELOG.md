@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 — 2026-12-30 (release candidate sources)
+
+- Enable DirectX 12 on Windows and Metal on macOS; retain Linux Vulkan and CPU fallback. Prefer GPU with CPU-first startup on Windows/Linux; native macOS follows Rune Metal-first/fallback policy.
+- About reports the attached adapter and graphics API, software GPU, or CPU rendering, in four languages.
+- Desktop executable is filmmeta (filmmeta.exe on Windows); release Windows GUI no longer opens a console. The CLI and package identity remain separate.
+- Portable ZIPs are the default release output. Native installers are optional on manual dispatch. Updated packaging tests verify the extracted archive and Windows PE subsystem.
+- No metadata, scanner decode, personal library or data-location changes.
+
 ## 1.0.0 — 2026-12-30 (release sources prepared)
 
 First stable Rust edition of FilmMeta.

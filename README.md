@@ -4,9 +4,9 @@
 
 Local metadata editor for film photography. Read and write FilmMeta and compatible AnalogExif XMP in JPEG, TIFF and DNG without re-encoding the image. Includes a personal equipment/film library and read-only colour-managed preview. MIT-licensed project code; dependency notices are separate.
 
-**Version: 1.0.0.**
+**Version: 1.0.1.**
 
-The project owner successfully built and ran the RC.2 desktop application on native Windows x64, including the corrected application title and icon. This release uses the same application source and pinned dependencies; final native installer builds are to be generated and tested via Actions.
+Version 1.0.1 corrects the published 1.0.0 release: native GPU rendering with CPU fallback, renderer diagnostics in About, a console-free Windows release GUI and portable archives by default. The pinned Rune revision and metadata/library formats are unchanged. Extract the Windows or Linux ZIP and run FilmMeta.exe or filmmeta; on macOS extract FilmMeta.app. No installer is required.
 
 ## Windows
 From this repository's root, after installing Git, Rustup and MSVC C++ build tools:
@@ -27,4 +27,4 @@ The script fetches only the pinned Rune checkout and builds the application. It 
 - [Third-party notices](rust/THIRD_PARTY_NOTICES.md)
 - [Release and GitHub checklist](packaging/RELEASE_CHECKLIST.md)
 
-Native CI uses four target-specific runners and runs only on manual dispatch. Release artifacts include dependency notices; GitHub releases are created manually. No trusted signing certificate or notarization is configured. The Rust rewrite is independent of the legacy Python/Qt application and of the earlier Tauri prototype. Legacy history should remain in Git.
+Native CI uses four target-specific runners and runs only on manual dispatch. Portable ZIPs are always built; native installers are opt-in via the installers input. Release artifacts include dependency notices; GitHub releases are created manually. No trusted signing certificate or notarization is configured. The Rust rewrite is independent of the legacy Python/Qt application and of the earlier Tauri prototype. Legacy history should remain in Git.

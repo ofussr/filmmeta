@@ -144,7 +144,7 @@ checksum = "caf1079563223d5d59d83c85886a56e586cfd5c1a26292e971a0fa266531ac5a"
 
 [[package]]
 name = "filmmeta-cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "filmmeta-core",
  "serde_json",
@@ -152,7 +152,7 @@ dependencies = [
 
 [[package]]
 name = "filmmeta-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64",
  "exifkit",
@@ -166,7 +166,7 @@ dependencies = [
 
 [[package]]
 name = "filmmeta-rune"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "filmmeta-core",
  "image",
@@ -494,6 +494,8 @@ dependencies = [
  "rune-image",
  "rune-json",
  "rune-layout",
+ "rune-media-av",
+ "rune-media-surface",
  "rune-motion",
  "rune-objc",
  "rune-paint",
@@ -684,11 +686,14 @@ dependencies = [
  "rune-gpu",
  "rune-image",
  "rune-json",
+ "rune-media-av",
+ "rune-media-surface",
  "rune-motion",
  "rune-objc",
  "rune-paint",
  "rune-present",
  "rune-render-core",
+ "rune-render-fx",
  "rune-runtime",
  "rune-staging",
  "rune-text",
@@ -744,6 +749,36 @@ dependencies = [
 [[package]]
 name = "rune-layout"
 version = "0.0.1"
+
+[[package]]
+name = "rune-media-av"
+version = "0.0.1"
+dependencies = [
+ "bytemuck",
+ "libc",
+ "rune-core",
+ "rune-dbus",
+ "rune-gpu",
+ "rune-image",
+ "rune-media-surface",
+ "rune-objc",
+ "rune-staging",
+ "rune-win32",
+]
+
+[[package]]
+name = "rune-media-surface"
+version = "0.0.1"
+dependencies = [
+ "bytemuck",
+ "libc",
+ "rune-core",
+ "rune-gpu",
+ "rune-image",
+ "rune-objc",
+ "rune-staging",
+ "rune-win32",
+]
 
 [[package]]
 name = "rune-motion"

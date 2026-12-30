@@ -19,5 +19,5 @@ rust/.test-runner/
 .idea/
 
 # Local pinned Rune checkout and test files
-.local-rune/
+.local-rune
 __pycache__/

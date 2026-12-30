@@ -301,5 +301,10 @@
   "diagnostic.xmp_edit": "Невозможно безопасно изменить XMP: ",
   "diagnostic.xmp_readonly": "Пакет XMP доступен только для чтения",
   "diagnostic.verify": "Ошибка проверки: ",
-  "diagnostic.cancelled": "Отменено"
+  "diagnostic.cancelled": "Отменено",
+  "about.renderer": "Отрисовка",
+  "about.cpu": "CPU (программная отрисовка)",
+  "about.gpu": "GPU",
+  "about.software_gpu": "Программный GPU",
+  "about.device_unknown": "Неизвестный адаптер"
 }

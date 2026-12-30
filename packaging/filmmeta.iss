@@ -1,4 +1,4 @@
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 [Setup]
 AppId=org.ofussr.FilmMeta
 AppName=FilmMeta
@@ -13,20 +13,22 @@ OutputDir=..\dist
 Compression=lzma2
 SolidCompression=yes
 SetupIconFile=..\rust\desktop\rune\assets\filmmeta-windows.ico
-UninstallDisplayIcon={app}\filmmeta-rune.exe
-VersionInfoVersion=1.0.0.3
+UninstallDisplayIcon={app}\FilmMeta.exe
+VersionInfoVersion=1.0.1.0
 ChangesAssociations=yes
 [Files]
 Source: "..\dist\stage\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+[InstallDelete]
+Type: files; Name: "{app}\filmmeta-rune.exe"
 [Icons]
-Name: "{group}\FilmMeta"; Filename: "{app}\filmmeta-rune.exe"; IconFilename: "{app}\filmmeta-rune.exe"
+Name: "{group}\FilmMeta"; Filename: "{app}\FilmMeta.exe"; IconFilename: "{app}\FilmMeta.exe"
 [Tasks]
 Name: openwith; Description: "Add FilmMeta to Open with for JPEG, TIFF and DNG"; Flags: unchecked
 [Registry]
 ; Use our own ProgID. Never set UserChoice or the extension default.
 Root: HKCU; Subkey: "Software\Classes\FilmMeta.Rune.Photo"; ValueType: string; ValueData: "FilmMeta photograph"; Flags: uninsdeletekey; Tasks: openwith
-Root: HKCU; Subkey: "Software\Classes\FilmMeta.Rune.Photo\DefaultIcon"; ValueType: string; ValueData: """{app}\filmmeta-rune.exe"",0"; Tasks: openwith
-Root: HKCU; Subkey: "Software\Classes\FilmMeta.Rune.Photo\shell\open\command"; ValueType: string; ValueData: """{app}\filmmeta-rune.exe"" ""%1"""; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\FilmMeta.Rune.Photo\DefaultIcon"; ValueType: string; ValueData: """{app}\FilmMeta.exe"",0"; Tasks: openwith
+Root: HKCU; Subkey: "Software\Classes\FilmMeta.Rune.Photo\shell\open\command"; ValueType: string; ValueData: """{app}\FilmMeta.exe"" ""%1"""; Tasks: openwith
 Root: HKCU; Subkey: "Software\Classes\FilmMeta.Rune.Photo\shell\open"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Document"; Tasks: openwith
 Root: HKCU; Subkey: "Software\Classes\.jpg\OpenWithProgids"; ValueType: string; ValueName: "FilmMeta.Rune.Photo"; ValueData: ""; Flags: uninsdeletevalue; Tasks: openwith
 Root: HKCU; Subkey: "Software\Classes\.jpeg\OpenWithProgids"; ValueType: string; ValueName: "FilmMeta.Rune.Photo"; ValueData: ""; Flags: uninsdeletevalue; Tasks: openwith

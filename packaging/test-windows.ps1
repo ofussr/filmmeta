@@ -13,7 +13,7 @@ function Call-Installer($File,$ArgsList) {
 }
 $ArgsList=@('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=`"$TestDir`"",'/TASKS=openwith')
 Call-Installer $Setup $ArgsList
-$Exe=Join-Path $TestDir 'filmmeta-rune.exe'
+$Exe=Join-Path $TestDir 'FilmMeta.exe'
 if (!(Test-Path $Exe)) { throw 'Installed executable missing' }
 & (Join-Path $PSScriptRoot 'check-windows-icon.ps1') -Exe $Exe
 $Registry='Registry::HKEY_CURRENT_USER\Software\Classes\FilmMeta.Rune.Photo\shell\open\command'
@@ -26,8 +26,8 @@ foreach ($ext in '.jpg','.jpeg','.tif','.tiff','.dng') {
 }
 & "$TestDir\filmmeta-cli.exe" fields | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'CLI failed' }
-& $Exe --preview-check "$Root\rust\demo-data\own-jpeg.jpg" "$Root\rust\demo-data\standard-tiff.tif"
-if ($LASTEXITCODE -ne 0) { throw 'Preview check failed' }
+$preview=Start-Process -FilePath $Exe -ArgumentList @('--preview-check', ('"{0}\rust\demo-data\own-jpeg.jpg"' -f $Root), ('"{0}\rust\demo-data\standard-tiff.tif"' -f $Root)) -Wait -PassThru
+if ($preview.ExitCode -ne 0) { throw 'Preview check failed' }
 # Reinstall release (same-version maintenance path, not older-version upgrade).
 Call-Installer $Setup $ArgsList
 if (!(Test-Path $Exe)) { throw 'Reinstall executable missing' }

@@ -1,5 +1,5 @@
-filmmeta-cli v1.0.0 | MIT
-filmmeta-core v1.0.0 | MIT
+filmmeta-cli v1.0.1 | MIT
+filmmeta-core v1.0.1 | MIT
 exifkit v0.3.0 | MIT
 libm v0.2.16 | MIT
 kamadak-exif v0.6.2 | BSD-2-Clause
@@ -46,10 +46,10 @@ libc v0.2.191 | MIT OR Apache-2.0
 libc v0.2.191 | MIT OR Apache-2.0
 serde_json v1.0.154 | MIT OR Apache-2.0 (*)
 
-filmmeta-core v1.0.0 | MIT (*)
+filmmeta-core v1.0.1 | MIT (*)
 
-filmmeta-rune v1.0.0 | MIT
-filmmeta-core v1.0.0 | MIT (*)
+filmmeta-rune v1.0.1 | MIT
+filmmeta-core v1.0.1 | MIT (*)
 image v0.25.10 | MIT OR Apache-2.0
 bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
 byteorder-lite v0.1.0 | Unlicense OR MIT
@@ -198,6 +198,7 @@ rune-objc v0.1.0 | MIT
 rune-vector v0.0.1 | MIT (*)
 rune-gpu v0.0.1 | MIT
 bytemuck v1.25.2 | Zlib OR Apache-2.0 OR MIT
+libc v0.2.191 | MIT OR Apache-2.0
 procwatch v0.1.0 | MIT (*)
 raw-window-handle v0.6.2 | MIT OR Apache-2.0 OR Zlib
 rune-alloc v0.1.0 | MIT

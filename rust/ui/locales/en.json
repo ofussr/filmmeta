@@ -301,5 +301,10 @@
   "diagnostic.xmp_edit": "Cannot safely edit XMP: ",
   "diagnostic.xmp_readonly": "Read-only XMP packet",
   "diagnostic.verify": "Verification failed: ",
-  "diagnostic.cancelled": "Cancelled"
+  "diagnostic.cancelled": "Cancelled",
+  "about.renderer": "Rendering",
+  "about.cpu": "CPU (software rendering)",
+  "about.gpu": "GPU",
+  "about.software_gpu": "Software GPU",
+  "about.device_unknown": "Unknown adapter"
 }

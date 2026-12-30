@@ -54,3 +54,7 @@ No change to the dependency set or license policy. The Windows-compatible icon i
 ## 1.0.0
 
 The release retains the RC.2 dependency versions, pinned Rune revision, assets and MIT license policy. Target inventories are collected for the stable version; release packaging regenerates the notices per native target. No new third-party code or assets.
+
+## 1.0.1
+
+The pinned Rune source revision and external crate versions are unchanged. Native DX12/Metal feature forwarding adds two optional Rune workspace packages to Cargo.lock (rune-media-av and rune-media-surface); this is conservative resolution evidence, not a statement that media playback is enabled. The four target inventories were regenerated: 118 packages on Linux, 111 each on Windows and both Macs, zero declared-license policy or notice-file gaps. Portable archives and optional installers include the same collected notices; this remains a declared-license and source-notice check, not a legal opinion.

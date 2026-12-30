@@ -19,11 +19,11 @@ plutil -lint "$app/Contents/Info.plist"
 test "$(plutil -extract CFBundleIconFile raw "$app/Contents/Info.plist")" = FilmMeta.icns
 codesign --verify --deep --strict "$app"
 "$app/Contents/MacOS/filmmeta-cli" fields >/dev/null
-"$app/Contents/MacOS/filmmeta-rune" --preview-check "$root/rust/demo-data/own-jpeg.jpg" "$root/rust/demo-data/standard-tiff.tif"
+"$app/Contents/MacOS/filmmeta" --preview-check "$root/rust/demo-data/own-jpeg.jpg" "$root/rust/demo-data/standard-tiff.tif"
 # Replace the app bundle without touching the data directory.
 rm -rf "$app"
 ditto "$mount/FilmMeta.app" "$app"
-test -f "$app/Contents/MacOS/filmmeta-rune"
+test -f "$app/Contents/MacOS/filmmeta"
 rm -rf "$app"
 test ! -e "$app"
 test "$(cat "$temp/data/sentinel.txt")" = 'must survive'

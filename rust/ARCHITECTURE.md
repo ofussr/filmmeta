@@ -59,3 +59,8 @@ Original ICO/SVG are preserved; PNG/ICNS and raw About icon are derived assets. 
 ## 1.0.0 release workflow
 
 The stable version retains RC.2 application code and dependency resolution. Build and installer metadata use 1.0.0. GitHub Actions runs only on manual dispatch and uploads tested artifacts with notices, never publishes automatically. The owner reported successful native Windows RC.2 compilation and operation.
+
+## 1.0.1 renderer and executable
+The package remains filmmeta-rune internally; its binary target is filmmeta. The Windows release GUI uses the PE Windows subsystem, while debug and CLI targets retain console behavior. The icon resource link argument targets filmmeta. The existing ProgID is kept for compatibility with 1.0.0, but shell command paths and launchers use the new binary name.
+Target-scoped Rune features enable DX12 and Metal while retaining Vulkan on Linux. CpuFirst::Gpu preserves CPU-first startup on Windows/Linux and Metal-first with no-device CPU fallback on macOS (no macOS background CPU-to-GPU handoff in this pinned revision). About reads the live AppHandle adapter identity, not an enumerated device, and distinguishes software GPU and CPU rendering. The image decode/ICC/write pipeline is unchanged.
+Portable ZIP is generated from staged release executables and license evidence; macOS ZIP contains the signed-as-ad-hoc .app. Installer packaging is opt-in; CI remains manually dispatched.

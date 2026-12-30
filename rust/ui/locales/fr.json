@@ -301,5 +301,10 @@
   "diagnostic.xmp_edit": "Modification sûre du XMP impossible : ",
   "diagnostic.xmp_readonly": "Paquet XMP en lecture seule",
   "diagnostic.verify": "Échec de vérification : ",
-  "diagnostic.cancelled": "Annulé"
+  "diagnostic.cancelled": "Annulé",
+  "about.renderer": "Rendu",
+  "about.cpu": "CPU (rendu logiciel)",
+  "about.gpu": "GPU",
+  "about.software_gpu": "GPU logiciel",
+  "about.device_unknown": "Adaptateur inconnu"
 }

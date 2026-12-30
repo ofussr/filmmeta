@@ -301,5 +301,10 @@
   "diagnostic.xmp_edit": "XMP kann nicht sicher bearbeitet werden: ",
   "diagnostic.xmp_readonly": "Schreibgeschütztes XMP-Paket",
   "diagnostic.verify": "Überprüfung fehlgeschlagen: ",
-  "diagnostic.cancelled": "Abgebrochen"
+  "diagnostic.cancelled": "Abgebrochen",
+  "about.renderer": "Darstellung",
+  "about.cpu": "CPU (Software-Rendering)",
+  "about.gpu": "GPU",
+  "about.software_gpu": "Software-GPU",
+  "about.device_unknown": "Unbekannter Adapter"
 }

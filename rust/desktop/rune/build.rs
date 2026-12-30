@@ -10,6 +10,6 @@ fn main() {
         let out = std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap()).join("filmmeta.res");
         let ico = std::fs::read("assets/filmmeta-windows.ico").expect("Windows-compatible FilmMeta ICO");
         std::fs::write(&out, icon_resource::compile(&ico).expect("valid ICO")).expect("write RES");
-        println!("cargo:rustc-link-arg-bin=filmmeta-rune={}",out.display());
+        println!("cargo:rustc-link-arg-bin=filmmeta={}",out.display());
     }
 }

@@ -17,14 +17,19 @@ try {
         return
     }
     if (-not $Executable) {
-        $Target=Join-Path $PSScriptRoot 'rust\target'
-        $Executable=Join-Path $Target 'debug\filmmeta-rune.exe'
-        if (Test-Path -LiteralPath (Join-Path $Target 'release\filmmeta-rune.exe') -PathType Leaf) {
-            $Executable=Join-Path $Target 'release\filmmeta-rune.exe'
+        $Adjacent=Join-Path $PSScriptRoot 'FilmMeta.exe'
+        if (Test-Path -LiteralPath $Adjacent -PathType Leaf) {
+            $Executable=$Adjacent
+        } else {
+            $Target=Join-Path $PSScriptRoot 'rust\target'
+            $Executable=Join-Path $Target 'debug\FilmMeta.exe'
+            if (Test-Path -LiteralPath (Join-Path $Target 'release\FilmMeta.exe') -PathType Leaf) {
+                $Executable=Join-Path $Target 'release\FilmMeta.exe'
+            }
         }
     }
     $Path=(Get-Item -LiteralPath $Executable -ErrorAction Stop).FullName
-    if (-not (Test-Path -LiteralPath $Path -PathType Leaf) -or [IO.Path]::GetExtension($Path) -ne '.exe') { throw 'Specify -Executable with the path to filmmeta-rune.exe.' }
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf) -or [IO.Path]::GetExtension($Path) -ne '.exe') { throw 'Specify -Executable with the path to FilmMeta.exe.' }
     $Keys=@{
         $Id='FilmMeta'
         "$Id\DefaultIcon"=('"{0}",0' -f $Path)

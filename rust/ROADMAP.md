@@ -63,8 +63,14 @@
 
 ## 1.0.0 — release
 - [x] Version and packaging metadata synchronized; manual-only release workflow configured.
-- [ ] Owner uploads sources to GitHub and manually runs all four native release jobs.
-- [ ] Check installers and artifacts, including platform-specific visual and upgrade tests.
-- [ ] Create the tag and publish the release manually after checks.
+- [x] Owner uploaded sources to GitHub and ran native release jobs.
+- [x] Native 1.0.0 installer smoke checks succeeded across both runs; real upgrade and visual checks remain open.
+- [x] Owner published 1.0.0 with all four target artifacts.
 
-The GitHub base remains unchanged. Do not ship private user images in public fixtures or release archives.
+## 1.0.1 — release corrections
+- [x] Native GPU features, CPU fallback and renderer identification.
+- [x] Rename desktop executable; Windows release GUI subsystem; preserve CLI console.
+- [x] Portable ZIP default, optional installers, manual-only workflow.
+- [ ] Verify real Windows/Linux GPU handover, CPU fallback and performance, Metal on native Macs, Windows console-free launch and extracted release packages in native CI.
+
+GitHub publication remains manual. Do not ship private user images in public fixtures or release archives.

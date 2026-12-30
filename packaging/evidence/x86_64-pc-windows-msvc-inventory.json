@@ -1,7 +1,7 @@
 {
   "target": "x86_64-pc-windows-msvc",
   "rune_revision": "bb99a1ea253fa0add45eab271824c274a85e4ca9",
-  "package_count": 109,
+  "package_count": 111,
   "packages": [
     {
       "name": "adler2",
@@ -155,7 +155,7 @@
     },
     {
       "name": "filmmeta-cli",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT",
       "notices": [
         "workspace-LICENSE"
@@ -164,7 +164,7 @@
     },
     {
       "name": "filmmeta-core",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT",
       "notices": [
         "workspace-LICENSE"
@@ -173,7 +173,7 @@
     },
     {
       "name": "filmmeta-rune",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT",
       "notices": [
         "workspace-LICENSE"
@@ -595,6 +595,24 @@
     },
     {
       "name": "rune-layout",
+      "version": "0.0.1",
+      "license": "MIT",
+      "notices": [
+        "workspace-LICENSE"
+      ],
+      "source": "Rune"
+    },
+    {
+      "name": "rune-media-av",
+      "version": "0.0.1",
+      "license": "MIT",
+      "notices": [
+        "workspace-LICENSE"
+      ],
+      "source": "Rune"
+    },
+    {
+      "name": "rune-media-surface",
       "version": "0.0.1",
       "license": "MIT",
       "notices": [

@@ -1,6 +1,11 @@
 name: Build desktop packages
 on:
   workflow_dispatch:
+    inputs:
+      installers:
+        description: Also build native installers
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -48,7 +53,7 @@ jobs:
         working-directory: rust
         shell: bash
         run: |
-          python -c "import tomllib; assert tomllib.load(open('Cargo.toml','rb'))['workspace']['package']['version'] == '1.0.0', 'Expected release version 1.0.0'"
+          python -c "import tomllib; assert tomllib.load(open('Cargo.toml','rb'))['workspace']['package']['version'] == '1.0.1', 'Expected release version 1.0.1'"
           python tools/check_locales.py
           cargo +1.101.0-${{ matrix.target }} test --locked --workspace
           cargo +1.101.0-${{ matrix.target }} build --locked --release --workspace
@@ -58,29 +63,39 @@ jobs:
         shell: bash
         run: |
           cargo +1.101.0-${{ matrix.target }} build --locked -p filmmeta-rune -p filmmeta-cli
-          python tools/check_beta_ui.py target/debug/filmmeta-rune
-          python tools/check_import.py target/debug/filmmeta-rune
-          python tools/check_library.py target/debug/filmmeta-rune
-          FILMMETA_DEMO_FILES="$PWD/demo-data/own-jpeg.jpg" target/debug/filmmeta-rune --script tools/ui-tests/about.json --tree /tmp/filmmeta-about.json --size 1040x760 --frames 132 --realtime
+          python tools/check_beta_ui.py target/debug/filmmeta
+          python tools/check_import.py target/debug/filmmeta
+          python tools/check_library.py target/debug/filmmeta
+          FILMMETA_DEMO_FILES="$PWD/demo-data/own-jpeg.jpg" target/debug/filmmeta --script tools/ui-tests/about.json --tree /tmp/filmmeta-about.json --size 1040x760 --frames 132 --realtime
           grep -q about-logo /tmp/filmmeta-about.json
-      - name: Collect target license evidence and stage installer
+          grep -q about-renderer /tmp/filmmeta-about.json
+      - name: Collect target license evidence and create portable archive
         shell: bash
-        run: python packaging/package.py --target "${{ matrix.target }}" --toolchain "1.101.0-${{ matrix.target }}"
+        env:
+          BUILD_INSTALLERS: ${{ inputs.installers }}
+        run: |
+          options=()
+          if [[ "$BUILD_INSTALLERS" == "true" ]]; then options+=(--installers); fi
+          python packaging/package.py --target "${{ matrix.target }}" --toolchain "1.101.0-${{ matrix.target }}" "${options[@]}"
+      - name: Portable archive smoke tests
+        shell: bash
+        run: python packaging/test-portable.py "dist/FilmMeta-1.0.1-${{ matrix.target }}.zip"
       - name: Windows installer smoke tests
-        if: runner.os == 'Windows'
+        if: inputs.installers && runner.os == 'Windows'
         shell: pwsh
         run: ./packaging/test-windows.ps1
       - name: Linux package smoke tests
-        if: runner.os == 'Linux'
+        if: inputs.installers && runner.os == 'Linux'
         shell: bash
         run: sudo python packaging/test-linux.py "$(find dist -maxdepth 1 -name '*.deb' -print -quit)"
       - name: macOS disk image smoke tests
-        if: runner.os == 'macOS'
+        if: inputs.installers && runner.os == 'macOS'
         shell: bash
         run: bash packaging/test-macos.sh
       - name: Upload release artifacts (manual publication)
         uses: actions/upload-artifact@v4
         with:
-          name: FilmMeta-1.0.0-${{ matrix.target }}
+          name: FilmMeta-1.0.1-${{ matrix.target }}-artifacts
           path: dist/
+          compression-level: 0
           if-no-files-found: error

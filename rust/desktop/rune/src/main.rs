@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+#![cfg_attr(all(target_os = "windows", not(debug_assertions)), windows_subsystem = "windows")]
 mod preview;
 #[cfg(any(test,target_os="windows"))]
 #[allow(dead_code)]
@@ -21,6 +22,7 @@ struct State {
     lib:library::Library,
     entries: Vec<Entry>, selected: Option<usize>, marked:BTreeSet<usize>, targets:Vec<usize>, apply:BTreeSet<String>, remove:BTreeSet<String>, mixed:BTreeSet<String>, pending:Option<Pending>, results:Vec<BatchLine>, write_total:usize, write_done:usize, search: TextEdit,
     language: &'static str, dark: bool, all: bool, sources: bool, about: bool, licenses: bool, menubar: MenubarState, menu_signature: Option<(&'static str,u32)>,
+    renderer_info: Option<(String, String, bool)>,
     handle: Option<AppHandle<State>>, busy: bool, cancel: Arc<AtomicBool>, error: String,
     preview_open: bool, preview_wide: bool, preview_raw: bool, preview_zoom: bool, preview_width: f32, preview_generation: u64, preview_running: bool, preview_active: u64, preview_timed_out: bool, preview_stop: Arc<AtomicBool>, preview_pixels: Option<rune::Pixels>, preview_info: String,
     editing: bool, writing: bool, draft: BTreeMap<String,TextEdit>, method: String, standard: bool, analog: bool, notice: String,
@@ -29,7 +31,7 @@ impl Default for State {
     fn default() -> Self {
         Self {backup:true,recursive:false,anchor:None,queue:Vec::new(),read_count:0,read_total:0,lib:Default::default(), entries: Vec::new(), selected: None, marked:BTreeSet::new(),targets:Vec::new(),apply:BTreeSet::new(),remove:BTreeSet::new(),mixed:BTreeSet::new(),pending:None,results:Vec::new(),write_total:0,write_done:0,search: TextEdit::new(""),
             language: "ru", dark: false, all: false, sources: true, about: false, licenses: false, menubar: MenubarState::default(), menu_signature: None,
-            handle: None, busy: false, cancel: Arc::new(AtomicBool::new(false)), error: String::new(),
+            renderer_info: None, handle: None, busy: false, cancel: Arc::new(AtomicBool::new(false)), error: String::new(),
             preview_open:false,preview_wide:false,preview_raw:false,preview_zoom:false,preview_width:320.0,preview_generation:0,preview_running:false,preview_active:0,preview_timed_out:false,preview_stop:Arc::new(AtomicBool::new(false)),preview_pixels:None,preview_info:String::new(),
             editing:false, writing:false, draft:BTreeMap::new(), method:String::new(), standard:false, analog:false, notice:String::new() }
     }
@@ -271,7 +273,31 @@ fn poll_menu(s:&mut State,_:f64,_:&mut Tx)->bool{
         s.menu_signature=Some((s.language,signature));
         if let Some(handle)=&s.handle{let _=handle.set_menu(app_menu(s));}
     }
-    idle
+    // The handle reports the adapter actually attached to the window, not an enumerated
+    // or requested GPU. It becomes None during CPU startup, fallback and GPU loss.
+    let info = if s.about {
+        s.handle.as_ref().and_then(|h|h.gpu_adapter_info()).map(|a|{
+            let api = match a.backend.to_str() {
+                "dx12" => "DirectX 12", "metal" => "Metal", "vulkan" => "Vulkan",
+                "gl" => "OpenGL", "webgpu" => "WebGPU", other => other,
+            }.to_string();
+            let software = a.device_type == rune::gpu::DeviceType::Cpu;
+            (api, a.name, software)
+        })
+    }else{None};
+    let changed=s.renderer_info!=info;
+    s.renderer_info=info;
+    idle || changed
+}
+fn render_description(s:&State)->String{
+    match &s.renderer_info {
+        Some((api,device,software)) => {
+            let name=if device.is_empty(){tr(s,"about.device_unknown")}else{device.clone()};
+            let mode=if *software{tr(s,"about.software_gpu")}else{tr(s,"about.gpu")};
+            format!("{mode} · {api} · {name}")
+        }
+        None=>tr(s,"about.cpu"),
+    }
 }
 fn view(s: &State, cx: &mut Cx<State>) -> El {
     let t=tok::theme(s.dark); let accent=tok::accent(0,true);
@@ -360,6 +386,7 @@ fn view(s: &State, cx: &mut Cx<State>) -> El {
           .child(el().key("about-logo").size(64.0,64.0).pixels_fit(logo,rune::SurfaceFit::Fit))
           .child(text(format!("FilmMeta {VERSION}")).font(type_::TITLE).color(t.text)))
           .child(text(tr(s,"about.description")).font(type_::BODY).color(t.text_secondary))
+          .child(text(format!("{}: {}",tr(s,"about.renderer"),render_description(s))).key("about-renderer").w_full().wrap().font(type_::LABEL).color(t.text_secondary))
           .child(button("about-close",tr(s,"about.close"),t,false).on_press(|s:&mut State|{s.about=false;s.licenses=false;}));
         if s.licenses{metadata=metadata.child(text(include_str!("../../../THIRD_PARTY_NOTICES.md")).font(type_::BODY).color(t.text));}
     } else if let Some((_,Some(Ok(snapshot))))=chosen {
@@ -428,7 +455,7 @@ fn main(){
     if std::env::args().nth(1).as_deref()==Some("--preview-check"){
         let mut ok=true;let mut count=0;
         for path in std::env::args_os().skip(2){count+=1;match preview::load(Path::new(&path),false,&AtomicBool::new(false)){Ok(p)=>println!("{}: {} ({} x {})",ascii_diag(&path.to_string_lossy()),ascii_diag(&p.description),p.width,p.height),Err(e)=>{eprintln!("{}: {}",ascii_diag(&path.to_string_lossy()),ascii_diag(&e));ok=false;}}}
-        if count==0{eprintln!("Usage: filmmeta-rune --preview-check <file>...");std::process::exit(2);}
+        if count==0{eprintln!("Usage: filmmeta --preview-check <file>...");std::process::exit(2);}
         std::process::exit(if ok{0}else{1});
     }
     let argv:Vec<_>=std::env::args_os().skip(1).collect();
@@ -446,7 +473,7 @@ fn main(){
         scenes:&[("dark",|s|s.dark=true),("all",|s|s.all=true),("english",|s|s.language="en")],
         ..AppSpec::new("FilmMeta",(1040.0,760.0),State::default,view)
     });
-    let app=app.on_open_files(|s,paths,_|{start(s,paths.to_vec());if let Some(h)=&s.handle{h.open()}})
+    let app=app.cpu_first(rune::CpuFirst::Gpu).on_open_files(|s,paths,_|{start(s,paths.to_vec());if let Some(h)=&s.handle{h.open()}})
       .on_open_args(|s,launch,_|{start(s,import::args(launch.args,launch.cwd));if let Some(h)=&s.handle{h.open()}});
     let app=app_menu(&State::default()).into_iter().fold(app,|app,item|app.menu_item(item));
     let handle=app.handle();
@@ -490,6 +517,17 @@ mod desktop_tests {
         assert_eq!(diagnostic(&s,"OS error 5"),"Détails : OS error 5");
         s.language="de";
         assert_eq!(diagnostic(&s,"Incomplete image header"),"Unvollständiger Bildheader");
+    }
+    #[test]
+    fn renderer_description_distinguishes_cpu_hardware_and_software(){
+        let mut s=State::default();s.language="en";
+        assert_eq!(render_description(&s),"CPU (software rendering)");
+        s.renderer_info=Some(("Vulkan".into(),"Test adapter".into(),false));
+        assert_eq!(render_description(&s),"GPU · Vulkan · Test adapter");
+        s.renderer_info=Some(("DirectX 12".into(),"WARP".into(),true));
+        assert_eq!(render_description(&s),"Software GPU · DirectX 12 · WARP");
+        s.renderer_info=None;
+        assert_eq!(render_description(&s),"CPU (software rendering)");
     }
     #[test]
     fn localization_dictionary_keys_match(){

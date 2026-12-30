@@ -20,11 +20,11 @@ with tempfile.TemporaryDirectory(prefix='filmmeta-package-test-') as temp:
  run(*dpkg,'--install',pkg)
  expected=run('dpkg-deb','-f',pkg,'Version',capture_output=True,text=True).stdout.strip()
  assert 'Version: '+expected in (adm/'status').read_text()
- binary=target/'usr/bin/filmmeta-rune'
+ binary=target/'usr/bin/filmmeta'
  cli=target/'usr/bin/filmmeta-cli'
  assert binary.is_file() and cli.is_file()
  desktop=target/'usr/share/applications/org.ofussr.FilmMeta.desktop'
- assert 'Icon=org.ofussr.FilmMeta' in desktop.read_text() and 'Exec=filmmeta-rune %F' in desktop.read_text()
+ assert 'Icon=org.ofussr.FilmMeta' in desktop.read_text() and 'Exec=filmmeta %F' in desktop.read_text()
  assert (target/'usr/share/icons/hicolor/256x256/apps/org.ofussr.FilmMeta.png').is_file()
  if shutil.which('desktop-file-validate'):run('desktop-file-validate',desktop)
  assert (target/'usr/share/doc/filmmeta/licenses/Rune/Unicode-3.0-generated-tables.txt').is_file()

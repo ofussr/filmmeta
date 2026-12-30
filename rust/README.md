@@ -2,6 +2,8 @@
 
 ## Quick start
 
+Portable release ZIPs require no installation. Extract the full archive; run FilmMeta.exe on Windows, filmmeta on Linux, or FilmMeta.app on macOS. Settings remain in the normal per-user data directory, not beside the executable. The Windows portable ZIP includes the optional open-with.ps1 registration helper; it prefers the adjacent FilmMeta.exe and never runs automatically. Portable means no installation; Linux still needs compatible glibc and the platform runtime/display libraries. The source archive uses the build instructions below.
+
 Extract into a stable directory. From that directory run the first command once to build and start the desktop app. The second command is optional and registers the resulting executable for Open With for this Windows user. Run it again after moving or replacing the installation. Use -Executable with an absolute path for custom Cargo targets. The registration script prefers a release EXE if present.
 
 ```powershell
@@ -15,9 +17,9 @@ Drop files or folders on the window, pass paths as arguments or open supported f
 
 Back up original files is checked by default. It appears in the editor and on the confirmation panel. Changes are remembered in settings.json. With backups disabled, confirmation is required even for a single field. Old copies remain. Without a backup there is no automatic recovery of overwritten metadata. JSON settings and library backups are separate. The CLI retains mandatory backups.
 
-Version **1.0.0** (release sources prepared; not yet published). FilmMeta edits metadata of film photographs; it does not retouch or re-encode source images. This implementation preserves the Python application's FilmMeta XMP schema and its 29-field catalogue. See [CHANGELOG](CHANGELOG.md), [architecture](ARCHITECTURE.md), [validation](VALIDATION.md), [roadmap](ROADMAP.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Version **1.0.1** (release sources prepared; native release verification pending). FilmMeta edits metadata of film photographs; it does not retouch or re-encode source images. This implementation preserves the Python application's FilmMeta XMP schema and its 29-field catalogue. See [CHANGELOG](CHANGELOG.md), [architecture](ARCHITECTURE.md), [validation](VALIDATION.md), [roadmap](ROADMAP.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-Upstream FilmMeta base: `32c9b3a880e8f0cfa82358fcbba8e525adb58a3e` (`rewrite/rust-tauri`).
+FilmMeta base: published 1.0.0 source revision `19a62a8b66b1e64e5c0be006fcec2f196cd27346`.
 Rune: `bb99a1ea253fa0add45eab271824c274a85e4ca9`. No upstream repository changes.
 
 ## Personal library
@@ -51,14 +53,14 @@ On Linux the native file picker relies on the XDG Desktop Portal FileChooser. Al
 From the archive root, execute run-windows.ps1 using PowerShell (powershell -ExecutionPolicy Bypass -File .\run-windows.ps1). The script clones the pinned Rune revision if absent, refuses a different existing checkout, and launches the MSVC Rust 1.101.0 toolchain. Git, rustup and MSVC C++ build tools must already be installed. Initial builds need network access. The native window title is FilmMeta. To check the actual Windows window and taskbar icon handles after building, close the running application and from the repository root run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\packaging\check-windows-icon.ps1 -Exe .\rust\target\debug\filmmeta-rune.exe
+powershell -ExecutionPolicy Bypass -File .\packaging\check-windows-icon.ps1 -Exe .\rust\target\debug\FilmMeta.exe
 ```
 
 The script uses an isolated demo window and compares both Win32 icon slots to the actual EXE resource; it does not modify existing user data.
 
 ## GUI
 
-File, Edit and About replace the title toolbar. Native system menus are used where supported; Rune Kit provides an in-window fallback. File > Open folder imports supported regular files directly in the folder or recursively if enabled. Edit > Settings contains language and theme. About contains version, dependency notices and the upstream GitHub link.
+File, Edit and About replace the title toolbar. Native system menus are used where supported; Rune Kit provides an in-window fallback. File > Open folder imports supported regular files directly in the folder or recursively if enabled. Edit > Settings contains language and theme. About contains version, the active renderer and adapter name, dependency notices and the upstream GitHub link. Windows uses DirectX 12, Linux Vulkan, macOS Metal, with CPU fallback. Rune starts Windows/Linux opaque windows on the CPU and can hand over to a hardware GPU; macOS normally opens directly on Metal or uses CPU if no device is available. Software GPU adapters are identified separately. Set RUNE_CPU_FIRST=only before launch for CPU diagnostics. Native dynamic GPU handoff and performance still require real GPU testing.
 
 Open JPEG/TIFF/DNG files. For ordinary editing select a photo; for batch editing mark the checkboxes next to loaded files (or Select all, which includes all loaded files even if the filename filter is active). Click Edit. Common values are shown in the draft; mixed values have a placeholder. In a batch, check each intended assignment and enter a nonempty value. Click the × beside a field to request removal instead. All unchecked fields remain unchanged.
 
@@ -97,11 +99,11 @@ For independent read-only smoke checks:
 cargo run --locked -p filmmeta-rune -- --preview-check photo.jpg scan.tif frame.dng
 ```
 
-Preview diagnostics report header/decode, ICC, orientation/resize, RGBA conversion, worker duration, GUI queue/dispatch and pixel-object creation latency in milliseconds. They do not measure physical screen presentation. ASCII separators and Unicode escapes avoid Windows console code-page corruption. Optimized dependencies retain the intended 16-bit color processing.
+Preview diagnostics report header/decode, ICC, orientation/resize, RGBA conversion, worker duration, GUI queue/dispatch and pixel-object creation latency in milliseconds. They do not measure physical screen presentation. ASCII separators and Unicode escapes avoid Windows console code-page corruption. On Windows, the release desktop executable has the GUI subsystem and no console; use the debug command above for text diagnostics. The release preview-check still reports success/failure through its exit code. The separate filmmeta-cli.exe retains its console. Optimized dependencies retain the intended 16-bit color processing.
 
 ## Release builds
 
-The archive-root GitHub Actions workflow tests and builds on native Windows x64, Ubuntu x64, macOS Intel and Apple Silicon runners. The repository checkout must preserve this archive's relative directory structure. Run Build desktop packages manually in Actions. It uploads tested release artifacts, not GitHub releases. The packaging script stages dependency notices, Windows Inno Setup (optional per-user Open with), Linux Debian package and macOS application/Disk Image. Windows and macOS package creation is not verified locally; no signing certificate or notarization is supplied. The generated license inventory is evidence for review and is not a completed distribution audit. See VALIDATION.md for actual executed checks. No automatic publishing is configured.
+The archive-root GitHub Actions workflow tests and builds on native Windows x64, Ubuntu x64, macOS Intel and Apple Silicon runners. The repository checkout must preserve this archive's relative directory structure. Run Build desktop packages manually in Actions. It uploads tested release artifacts, not GitHub releases. Extract the Actions artifact wrapper and publish the contained portable ZIP (and optional installers), not the outer wrapper. The packaging script always creates a portable ZIP with dependency notices. The optional installers workflow input (default false) or --installers switch also produces Windows Inno Setup (optional per-user Open with), Linux Debian and macOS DMG packages. The native portable smoke checks extract the real ZIP, test CLI and preview, and validate the Windows GUI subsystem and icons. Windows and macOS package creation is not verified locally; no signing certificate or notarization is supplied. The generated license inventory is evidence for review and is not a completed distribution audit. See VALIDATION.md for actual executed checks. No automatic publishing is configured.
 
 For a local native package, after building the workspace with the named native toolchain, run from archive root:
 ```sh
@@ -112,4 +114,4 @@ python packaging/package.py --target x86_64-unknown-linux-gnu --toolchain 1.101.
 
 The original FilmMeta ICO (seven native sizes) and SVG are included unchanged. Windows embeds a pixel-identical compatible ICO (small sizes as 32-bit bitmaps, largest as PNG) into the linked EXE through a standard resource built by Rust; the runtime loads the embedded group 101. Linux installs PNG/SVG icons and the matching desktop entry; macOS uses an ICNS derived from the original design. The About view displays the original icon at 64 logical pixels with 256 px source.
 
-Repository release layout now matches the existing Git root; see ../packaging/RELEASE_CHECKLIST.md. Native CI runs tests and builds for the four targets, collects dependency and asset notices, packages them, and exercises installation/reinstallation/removal on disposable runners. No public release is created automatically. The owner confirmed the RC.2 native Windows build and launch, including corrected title/icon. Native Windows and macOS installer tests and remaining platform-specific visual and ICC checks are pending.
+Repository release layout now matches the existing Git root; see ../packaging/RELEASE_CHECKLIST.md. Native CI runs tests and builds for the four targets, collects dependency and asset notices, packages them, and exercises portable archives and (when requested) installation/reinstallation/removal on disposable runners. No public release is created automatically. The owner confirmed the RC.2 native Windows build and launch, including corrected title/icon. The published 1.0.0 installers passed native CI; new 1.0.1 native package, GPU and visual checks are pending.
