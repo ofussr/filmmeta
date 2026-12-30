@@ -155,7 +155,7 @@
   "reader.readonly": "Schreibgeschützt",
   "reader.allFields": "Alle 29 Felder",
   "reader.sources": "Wertquellen",
-  "reader.aboutText": "Metadatenleser-Prototyp mit Rust und Tauri. Fotos werden schreibgeschützt geöffnet.",
+  "reader.aboutText": "Metadateneditor für analoge Fotografie, entwickelt mit Rust und Rune.",
   "reader.licenses": "Abhängigkeitslizenzen befinden sich im Ordner licenses neben der Anwendung.",
   "reader.close": "Schließen",
   "reader.version": "Version",

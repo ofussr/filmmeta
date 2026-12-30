@@ -155,7 +155,7 @@
   "reader.readonly": "Lecture seule",
   "reader.allFields": "Les 29 champs",
   "reader.sources": "Sources des valeurs",
-  "reader.aboutText": "Prototype de lecture de métadonnées avec Rust et Tauri. Les photos sont ouvertes en lecture seule.",
+  "reader.aboutText": "Éditeur de métadonnées pour la photographie argentique, développé avec Rust et Rune.",
   "reader.licenses": "Les licences des dépendances se trouvent dans le dossier licenses à côté de l’application.",
   "reader.close": "Fermer",
   "reader.version": "Version",

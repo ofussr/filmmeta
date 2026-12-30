@@ -17,7 +17,7 @@ try {
         return
     }
     if (-not $Executable) {
-        $Target=Join-Path $PSScriptRoot 'rust-tauri\target'
+        $Target=Join-Path $PSScriptRoot 'rust\target'
         $Executable=Join-Path $Target 'debug\filmmeta-rune.exe'
         if (Test-Path -LiteralPath (Join-Path $Target 'release\filmmeta-rune.exe') -PathType Leaf) {
             $Executable=Join-Path $Target 'release\filmmeta-rune.exe'

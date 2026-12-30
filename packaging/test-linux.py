@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory(prefix='filmmeta-package-test-') as temp:
  assert (target/'usr/share/doc/filmmeta/licenses/Rune/Unicode-3.0-generated-tables.txt').is_file()
  inv=json.loads((target/'usr/share/doc/filmmeta/licenses/inventory.json').read_text());assert not inv['problems']
  run(cli,'fields',env=env,stdout=subprocess.DEVNULL)
- run(binary,'--preview-check',root/'rust-tauri/demo-data/own-jpeg.jpg',root/'rust-tauri/demo-data/standard-tiff.tif',env=env)
+ run(binary,'--preview-check',root/'rust/demo-data/own-jpeg.jpg',root/'rust/demo-data/standard-tiff.tif',env=env)
  run(*dpkg,'--remove','filmmeta')
  assert not binary.exists() and not desktop.exists() and sentinel.read_bytes()==saved
  print('Linux DEB installation, '+('upgrade from previous package' if a.previous else 'same-version reinstall')+', icon/desktop entry, CLI, preview, removal and user-data preservation passed.')

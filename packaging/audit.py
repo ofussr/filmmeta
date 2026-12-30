@@ -5,7 +5,7 @@ This inventories licensing evidence, not a legal opinion or source-line audit.
 import argparse, json, re, shutil, subprocess
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
-source=root/'rust-tauri'
+source=root/'rust'
 rune=root/'.local-rune/rune'
 ALLOWED={'MIT','Apache-2.0','Apache-2.0 WITH LLVM-exception','BSD-2-Clause','BSD-3-Clause','ISC','Zlib','Unicode-3.0','Unicode-DFS-2016','BSL-1.0','0BSD','CC0-1.0','Unlicense','CDLA-Permissive-2.0'}
 TARGETS={'x86_64-pc-windows-msvc','x86_64-unknown-linux-gnu','x86_64-apple-darwin','aarch64-apple-darwin'}

@@ -11,12 +11,11 @@ settings.json
 *.filmmeta.*.bak
 .filmmeta-*
 
-# Native Rust/Tauri builds
-rust-tauri/target/
-rust-tauri/artifacts/
-rust-tauri/ui/test-results/
-rust-tauri/.test-runner/
-rust-tauri/desktop/src-tauri/gen/
+# Native Rust builds
+rust/target/
+rust/artifacts/
+rust/ui/test-results/
+rust/.test-runner/
 .idea/
 
 # Local pinned Rune checkout and test files

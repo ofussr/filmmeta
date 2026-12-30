@@ -155,7 +155,7 @@
   "reader.readonly": "Read only",
   "reader.allFields": "All 29 fields",
   "reader.sources": "Value sources",
-  "reader.aboutText": "A metadata reader prototype built with Rust and Tauri. Photographs are opened for reading only.",
+  "reader.aboutText": "Film photography metadata editor built with Rust and Rune.",
   "reader.licenses": "Dependency licenses are included in the licenses folder next to the application.",
   "reader.close": "Close",
   "reader.version": "Version",

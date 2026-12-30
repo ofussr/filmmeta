@@ -39,7 +39,7 @@ git init .local-rune/rune
 git -C .local-rune/rune remote add origin https://github.com/anomalyco/rune
 git -C .local-rune/rune fetch --depth 1 origin bb99a1ea253fa0add45eab271824c274a85e4ca9
 git -C .local-rune/rune checkout --detach FETCH_HEAD
-cd rust-tauri
+cd rust
 cargo test --locked -p filmmeta-core -p filmmeta-cli
 cargo build --locked -p filmmeta-rune
 cargo run --locked -p filmmeta-rune
@@ -51,7 +51,7 @@ On Linux the native file picker relies on the XDG Desktop Portal FileChooser. Al
 From the archive root, execute run-windows.ps1 using PowerShell (powershell -ExecutionPolicy Bypass -File .\run-windows.ps1). The script clones the pinned Rune revision if absent, refuses a different existing checkout, and launches the MSVC Rust 1.101.0 toolchain. Git, rustup and MSVC C++ build tools must already be installed. Initial builds need network access. The native window title is FilmMeta. To check the actual Windows window and taskbar icon handles after building, close the running application and from the repository root run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\packaging\check-windows-icon.ps1 -Exe .\rust-tauri\target\debug\filmmeta-rune.exe
+powershell -ExecutionPolicy Bypass -File .\packaging\check-windows-icon.ps1 -Exe .\rust\target\debug\filmmeta-rune.exe
 ```
 
 The script uses an isolated demo window and compares both Win32 icon slots to the actual EXE resource; it does not modify existing user data.
@@ -101,7 +101,7 @@ Preview diagnostics report header/decode, ICC, orientation/resize, RGBA conversi
 
 ## Release builds
 
-The archive-root GitHub Actions workflow tests and builds on native Windows x64, Ubuntu x64, macOS Intel and Apple Silicon runners. The repository checkout must preserve this archive's relative directory structure. Run FilmMeta release builds manually in Actions. It uploads tested release artifacts, not GitHub releases. The packaging script stages dependency notices, Windows Inno Setup (optional per-user Open with), Linux Debian package and macOS application/Disk Image. Windows and macOS package creation is not verified locally; no signing certificate or notarization is supplied. The generated license inventory is evidence for review and is not a completed distribution audit. See VALIDATION.md for actual executed checks. No automatic publishing is configured.
+The archive-root GitHub Actions workflow tests and builds on native Windows x64, Ubuntu x64, macOS Intel and Apple Silicon runners. The repository checkout must preserve this archive's relative directory structure. Run Build desktop packages manually in Actions. It uploads tested release artifacts, not GitHub releases. The packaging script stages dependency notices, Windows Inno Setup (optional per-user Open with), Linux Debian package and macOS application/Disk Image. Windows and macOS package creation is not verified locally; no signing certificate or notarization is supplied. The generated license inventory is evidence for review and is not a completed distribution audit. See VALIDATION.md for actual executed checks. No automatic publishing is configured.
 
 For a local native package, after building the workspace with the named native toolchain, run from archive root:
 ```sh

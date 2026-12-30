@@ -1,4 +1,4 @@
-name: FilmMeta release builds
+name: Build desktop packages
 on:
   workflow_dispatch:
 permissions:
@@ -43,7 +43,7 @@ jobs:
         shell: bash
         run: rustup toolchain install 1.101.0-${{ matrix.target }} --profile minimal
       - name: Test and build
-        working-directory: rust-tauri
+        working-directory: rust
         shell: bash
         run: |
           python -c "import tomllib; assert tomllib.load(open('Cargo.toml','rb'))['workspace']['package']['version'] == '1.0.0', 'Expected release version 1.0.0'"
@@ -52,7 +52,7 @@ jobs:
           python tools/check_locales.py
       - name: Linux headless GUI regressions
         if: runner.os == 'Linux'
-        working-directory: rust-tauri
+        working-directory: rust
         shell: bash
         run: |
           python tools/check_beta_ui.py target/release/filmmeta-rune

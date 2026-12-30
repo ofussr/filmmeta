@@ -43,7 +43,7 @@ $testData=Join-Path ([IO.Path]::GetTempPath()) ('filmmeta-icon-'+[Guid]::NewGuid
 try {
     New-Item -ItemType Directory -Path $testData | Out-Null
     $env:FILMMETA_DATA_DIR=$testData
-    $env:FILMMETA_DEMO_FILES=(Resolve-Path (Join-Path $PSScriptRoot '../rust-tauri/demo-data/own-jpeg.jpg')).Path
+    $env:FILMMETA_DEMO_FILES=(Resolve-Path (Join-Path $PSScriptRoot '../rust/demo-data/own-jpeg.jpg')).Path
     # Demo mode isolates user settings and avoids the normal single-instance forwarding.
     $proc=Start-Process -FilePath $Exe -PassThru
     $deadline=[DateTime]::UtcNow.AddSeconds(45)

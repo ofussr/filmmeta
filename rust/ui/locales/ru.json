@@ -155,7 +155,7 @@
   "reader.readonly": "Только чтение",
   "reader.allFields": "Все 29 полей",
   "reader.sources": "Источники значений",
-  "reader.aboutText": "Прототип чтения метаданных на Rust и Tauri. Файлы фотографий открываются только для чтения.",
+  "reader.aboutText": "Редактор метаданных плёночных фотографий на Rust и Rune.",
   "reader.licenses": "Лицензии зависимостей включены в папку licenses рядом с приложением.",
   "reader.close": "Закрыть",
   "reader.version": "Версия",

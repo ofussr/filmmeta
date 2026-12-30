@@ -2,7 +2,7 @@
 import argparse, json, os, pathlib, plistlib, re, shutil, subprocess
 P=pathlib.Path
 root=P(__file__).resolve().parents[1]
-source=root/'rust-tauri'
+source=root/'rust'
 dist=root/'dist'
 def run(*args, **kw):
     return subprocess.run([str(x) for x in args],check=True,**kw)

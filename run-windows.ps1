@@ -24,7 +24,7 @@ if (!(Test-Path (Join-Path $Rune ".git"))) {
 }
 $Head = & git -C $Rune rev-parse HEAD
 if ($LASTEXITCODE -ne 0 -or $Head.Trim() -ne $Revision) { throw "Rune checkout must use $Revision; not changing existing checkout." }
-Push-Location (Join-Path $Root "rust-tauri")
+Push-Location (Join-Path $Root "rust")
 try {
     Invoke-Checked cargo @("+1.101.0-x86_64-pc-windows-msvc", "run", "--locked", "-p", "filmmeta-rune")
 } finally { Pop-Location }

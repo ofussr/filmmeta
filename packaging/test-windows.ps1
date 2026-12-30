@@ -26,7 +26,7 @@ foreach ($ext in '.jpg','.jpeg','.tif','.tiff','.dng') {
 }
 & "$TestDir\filmmeta-cli.exe" fields | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'CLI failed' }
-& $Exe --preview-check "$Root\rust-tauri\demo-data\own-jpeg.jpg" "$Root\rust-tauri\demo-data\standard-tiff.tif"
+& $Exe --preview-check "$Root\rust\demo-data\own-jpeg.jpg" "$Root\rust\demo-data\standard-tiff.tif"
 if ($LASTEXITCODE -ne 0) { throw 'Preview check failed' }
 # Reinstall release (same-version maintenance path, not older-version upgrade).
 Call-Installer $Setup $ArgsList
