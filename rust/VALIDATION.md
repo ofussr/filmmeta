@@ -1,4 +1,4 @@
-# Validation — current alpha.5
+# Validation — FilmMeta
 
 ## Reproduction
 ```sh
@@ -137,3 +137,10 @@ Two separate confirmation-and-write runs on synthetic copies passed. CLI readbac
 - Release metadata set to 1.0.0 for all formats; Debian version compares newer than 1.0.0~rc.2. Python packaging scripts compile, macOS shell script syntax checked, and the workflow parsed with four targets and workflow_dispatch only.
 - Native release CI, platform installer execution, actual installed-version upgrades (other than the prior isolated beta.1-to-RC.1 DEB test), macOS visual behavior and native ICC/screen-reader validation remain pending. No signing certificate or notarization is supplied. GitHub has not been modified; the owner will upload and run Actions manually.
 - Linux x64 with Rust 1.101.0: final 1.0.0 locked debug workspace build and all 37 tests passed (5 XML, 4 compatibility, 8 writer, 20 desktop). CLI version reports FilmMeta 1.0.0 and JPEG/TIFF preview smoke passed. Four language dictionaries, 303 keys per language, matching interpolation placeholders. Existing upstream Rune warnings remain. Production release-profile binaries/installers are reserved for native CI.
+
+## 1.0.0 native CI — 2026-12-30
+
+- Manual GitHub Actions run [52727377965](https://github.com/ofussr/filmmeta/actions/runs/52727377965): all four native Rust workspace test and optimized build steps completed successfully (Windows x64, Linux x64, macOS Intel and Apple Silicon). Both macOS targets also passed packaging and installer smoke checks and uploaded artifacts.
+- Windows stopped after compilation because the locale checker opened UTF-8 JSON using the default Windows code page (cp1252). The checker now specifies UTF-8 explicitly; CI enables Python UTF-8 mode and checks localization before Rust compilation.
+- Linux stopped at the headless GUI regressions: Rune script/tree options require development tooling, which is disabled in the production release executable. The CI job now builds debug desktop and CLI binaries for the headless regressions; installer generation and installed-binary smoke checks retain the optimized release profile. No regression checks are removed.
+- The corrected workflow remains manual-only. Windows and Linux packaging and installed-binary smoke results are pending a new manual run; prior macOS results do not verify those targets.
